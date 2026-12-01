@@ -316,6 +316,39 @@ SonarQube también ha detectado que las credenciales de PostgreSQL (`reservasalu
 
 ## Sesión 2 (Partes D a F)
 
+### E.3 · Particiones de equivalencia y valores límite
+
+**1. Clases de equivalencia**
+
+| Clase de equivalencia de la hora de inicio | ¿Válida o no válida? | Representante elegido |
+|---|---|---|
+| Antes de la apertura | No válida | 07:45 |
+| Dentro del horario, en múltiplos de 15 minutos | Válida | 10:00 |
+| Después del último inicio permitido | No válida | 19:45 |
+| Minuto que no es múltiplo de 15 | No válida | 10:05 |
+| Sábado o domingo | No válida | Sábado a las 10:00 |
+
+**2. Valores límite**
+
+| Límite | Valor justo debajo | Valor en el límite | Valor justo encima |
+|---|---|---|---|
+| Apertura (08:00), con paso de 15 min | 07:45 — No válida | 08:00 — Válida | 08:15 — Válida |
+| Último inicio (19:30), con paso de 15 min | 19:15 — Válida | 19:30 — Válida | 19:45 — No válida |
+
+**3. Interpretación**
+
+Los límites de apertura y último inicio permitido son válidos porque la condición del código utiliza los operadores `<` y `>`. Por tanto, solo se rechazan las horas anteriores a las 08:00 y posteriores a las 19:30.
+
+Para analizar los límites se utilizan días laborables y horas en intervalos de 15 minutos, evitando mezclar estas condiciones con las validaciones de fin de semana y minutos.
+
+**4. Caso especial: cardiología a las 19:30**
+
+La API acepta una cita de cardiología que comienza a las 19:30 y devuelve como hora de finalización las 20:15. Esto ocurre porque solo comprueba que la hora de inicio esté dentro del horario permitido, sin tener en cuenta la duración completa de la cita. Por tanto, la consulta puede terminar atendiendo después de su hora límite de cierre (19:30).
+
+**Prueba de cancelación con menos de 24 horas**
+
+No he incluido una prueba automatizada de este caso porque depende de la hora actual del sistema (`datetime.now()`). Para reproducirlo de forma determinista sería necesario controlar o simular el reloj. El código contempla esta restricción y devuelve HTTP 409 con el mensaje `Solo se puede cancelar con 24 horas de antelación`.
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
