@@ -113,6 +113,207 @@ En mi ejecución he utilizado Docker Compose para levantar los tres servicios:
 
 Los tres contenedores aparecen activos y PostgreSQL y Mailpit figuran como `healthy`.
 
+### C.1 · Línea base de SonarQube Cloud
+
+| Medida | Valor | Qué me dice |
+|---|---|---|
+| Lines of Code | 431 líneas | Es el tamaño del código analizado por SonarQube Cloud. |
+| Maintainability rating y número de issues | Rating A y 10 issues de mantenibilidad | La calificación A indica una buena mantenibilidad, aunque se han detectado 10 incidencias relacionadas con ella. |
+| Technical Debt | No aparece el valor en el dashboard | No puedo determinar el esfuerzo estimado necesario para corregir los problemas de mantenibilidad con los datos visibles. |
+| Technical Debt Ratio | No aparece el valor en el dashboard | No se muestra el porcentaje que representa la deuda técnica respecto al esfuerzo total de desarrollo. |
+| Security issues y Security Hotspots | 0 Security issues; Security Hotspots sin datos visibles. Security review rating A | No aparecen vulnerabilidades de seguridad detectadas. La revisión de seguridad tiene una calificación A, pero no se muestra un recuento de hotspots. |
+| Duplications | Sin datos disponibles | SonarQube Cloud todavía no muestra información sobre el porcentaje o número de líneas duplicadas. |
+
+### C.2 · Complejidad ciclomática
+
+**Complejidad ciclomática del método `cancelar`:**
+
+El método contiene 4 decisiones (`if`):
+
+1. Comprobar si la cita existe (`fila is None`).
+2. Comprobar si la cita ya está cancelada (`fila.estado != "activa"`).
+3. Comprobar si la fecha de la cita ya ha pasado (`fila.inicio < datetime.now()`).
+4. Comprobar si faltan menos de 24 horas para la cita.
+
+No se cuentan las instrucciones `with` ni los `raise`, ya que estos últimos son consecuencias de las condiciones `if`.
+
+Por tanto, P = 4.
+
+Aplicando la fórmula V(G) = P + 1:
+
+**V(G) = 4 + 1 = 5**
+
+La complejidad ciclomática del método `cancelar` es **5**, por lo que tiene cinco caminos independientes de ejecución.
+
+**1. Número mínimo de pruebas para `cancelar`:**
+
+Como V(G) = 5, se necesitan como mínimo **5 pruebas** para cubrir los cinco caminos independientes del método.
+
+**2. Pruebas que se pueden escribir sin controlar el reloj:**
+
+De los cinco caminos, hay **2 pruebas que no dependen del reloj del sistema**:
+
+- **Cita inexistente:** se utiliza un identificador que no exista en la base de datos. La API devuelve HTTP 404.
+- **Cita ya cancelada:** se utiliza una cita cuyo estado sea `cancelada`. La API devuelve HTTP 409.
+
+Los otros tres caminos dependen de `datetime.now()`:
+
+- **Cita ya pasada:** hay que comprobar que la fecha de inicio sea anterior al momento actual.
+- **Menos de 24 horas:** hay que comprobar que falten menos de 24 horas para el inicio de la cita.
+- **Cancelación correcta:** la cita debe estar activa y faltar al menos 24 horas para su inicio.
+
+Por tanto, sin controlar o simular el reloj, puedo escribir directamente **2 de las 5 pruebas** sin depender de condiciones temporales. Para probar de forma determinista los otros tres caminos sería conveniente controlar el reloj mediante una simulación.
+
+**3. Complejidad ciclomática de `reservar` según Ruff:**
+
+El valor indicado por Ruff para el método `reservar` es **13**, por encima del valor por defecto de 10.
+
+**4. Umbral de complejidad propuesto para el código nuevo:**
+
+Propongo mantener la complejidad ciclomática de cada método nuevo en un máximo de **10**, siguiendo el umbral por defecto de Ruff.
+
+El método `reservar` tiene un valor de 13, por lo que supera ese límite. Esto indica que concentra demasiadas decisiones y caminos de ejecución en un único método. Para mejorar su mantenibilidad, sería conveniente dividir parte de su lógica en métodos auxiliares más pequeños, facilitando las pruebas, la comprensión y las modificaciones futuras.
+
+### C.3 · Hotspots y bus factor
+
+**Tabla de hotspots:**
+
+| Archivo | Número de cambios | Suma de V(G) | Cambios × V(G) |
+|---|---:|---:|---:|
+| `src/citas_api/servicio_citas.py` | 10 | 24 | 240 |
+| `src/citas_api/main.py` | 3 | 5 | 15 |
+
+La suma de complejidad ciclomática de `servicio_citas.py` es 24, teniendo en cuenta sus métodos: `__init__` (1), `crear_tablas` (3), `reservar` (13), `cancelar` (5) e `historial` (2).
+
+En `main.py`, la suma es 5: `salud` (1), `especialidades` (1), `reservar` (1), `cancelar` (1) e `historial` (1).
+
+**Archivo hotspot:**
+
+El archivo `servicio_citas.py` es el principal hotspot, con un indicador de 240 frente a los 15 de `main.py`. La diferencia es de 225 puntos y su indicador es **16 veces superior**.
+
+Esto se debe a que `servicio_citas.py` combina una complejidad ciclomática elevada con una frecuencia de modificación alta. Por ello, requiere especial atención durante la refactorización.
+
+**Bus factor y concentración de cambios:**
+
+Según `git shortlog`, de los 10 commits que han modificado `servicio_citas.py`:
+
+- Marta Ruiz: 8 commits (80 %).
+- Óscar Lema: 2 commits (20 %).
+
+El 80 % de los cambios corresponde a Marta Ruiz y el 20 % a Óscar Lema. Esto indica una concentración importante del conocimiento del archivo en una sola persona. El enunciado señala que la única persona que entiende el servicio está a punto de marcharse a otra empresa. No se especifica quién es, pero si esa persona es Marta Ruiz, como sugiere que haya realizado el 80 % de los cambios, su marcha supondría un riesgo elevado para el proyecto: el equipo podría perder gran parte del conocimiento necesario para mantener y modificar el componente más complejo del sistema.
+
+**Uso de Conventional Commits:**
+
+En el historial de 15 mensajes mostrado por `git log --oneline lab2-inicio`, he identificado 4 mensajes que siguen el formato Conventional Commits:
+
+- `chore: punto de partida del Lab 2`
+- `feat(dominio): módulo agenda para la refactorización`
+- `docs: README`
+- `fix: cardiología dura 45 minutos`
+
+Por tanto, **4 de los 15 mensajes (26,7 %)** siguen este formato. Los otros 11 no siguen claramente la convención.
+
+### C.4 · Ratio de deuda técnica
+
+**1. Pregunta**
+
+¿Qué proporción del coste de escribir `citas-api` habría que invertir para eliminar su deuda técnica y qué calificación le corresponde?
+
+**2. Datos**
+
+Los datos obtenidos de la evidencia E4 de SonarQube Cloud son:
+
+- L = 431 líneas de código (`ncloc`).
+- D = 89 minutos de deuda técnica (`sqale_index`).
+- c = 30 minutos por línea de código.
+
+La deuda técnica de 89 minutos equivale a 1 hora y 29 minutos.
+
+**3. Fórmula**
+
+La fórmula para calcular el ratio de deuda técnica es:
+
+Ratio = D / (c × L)
+
+El resultado no tiene unidades, porque se dividen minutos de deuda técnica entre minutos estimados de desarrollo.
+
+**4. Sustitución**
+
+Sustituyendo los valores obtenidos:
+
+Ratio = 89 min / (30 min/línea × 431 líneas)
+
+Ratio = 89 / 12 930
+
+Ratio = 0,006883
+
+Expresado en porcentaje:
+
+**Ratio = 0,6883 % ≈ 0,7 %**
+
+**5. Comprobación de sentido**
+
+Si la deuda técnica fuese cero, el ratio sería del 0 %. Si la deuda técnica igualase el coste estimado de escribir todo el código, el ratio sería del 100 %.
+
+En este caso, el resultado es aproximadamente 0,7 %, que coincide, redondeado, con el valor `sqale_debt_ratio` de SonarQube Cloud mostrado en la evidencia E4.
+
+**6. Interpretación y decisión**
+
+Según la escala de la guía, un ratio inferior o igual al 5 % corresponde a una calificación **A**. Por tanto, ReservaSalud 0.9 obtiene una A en mantenibilidad según este indicador.
+
+Sin embargo, esta calificación no refleja completamente el miedo del equipo a modificar el código. El ratio de deuda técnica de SonarQube se basa en el tiempo estimado para corregir problemas de mantenibilidad (*code smells*), pero no mide todos los riesgos del diseño ni del mantenimiento.
+
+En la C.2 hemos visto que `reservar` tiene una complejidad ciclomática de 13, superior al umbral de 10 de Ruff. En la C.3 hemos identificado `servicio_citas.py` como principal hotspot, con un indicador de 240, y hemos observado que Marta Ruiz concentra el 80 % de sus cambios.
+
+Además, el servicio depende directamente de tres elementos externos: PostgreSQL, SMTP y el reloj del sistema. Estas dependencias dificultan las pruebas aisladas y aumentan el riesgo de modificar el código.
+
+Por tanto, aunque SonarQube asigna una A y estima una deuda técnica reducida de 89 minutos, esa calificación no significa que el código sea fácil ni seguro de modificar. El ratio no refleja por sí solo la complejidad ciclomática, las dependencias externas ni la concentración del conocimiento en una persona.
+
+**Conclusión:** la calificación A no representa completamente la situación real del proyecto. El equipo tiene motivos para ser prudente al modificar el servicio, aunque la deuda técnica estimada por SonarQube sea baja.
+
+
+### C.5 · Análisis de la vulnerabilidad SQL Injection
+
+**1. Pruebas realizadas y resultados**
+
+He probado el endpoint `GET /pacientes/{telefono}/citas` utilizando un teléfono normal y después un valor manipulado que cierra la comilla de la consulta y añade una condición siempre verdadera.
+
+Con el teléfono normal, la API devolvió **2 citas**. Al utilizar el valor manipulado, devolvió **5 citas correspondientes a 3 teléfonos distintos**, incluida una cita cancelada.
+
+Esto confirma que la consulta no limita los resultados al teléfono solicitado y que es posible acceder a información de otros pacientes mediante una inyección SQL.
+
+**2. Detección mediante SonarQube Cloud**
+
+SonarQube detectó la vulnerabilidad en `ServicioCitas.historial()` con el issue `SQL Injection via HTTP request in ServicioCitas.historial()`.
+
+La regla que identifica el problema es **`pythonsecurity:S3649`**. SonarQube la clasifica en la categoría **Security**, con severidad **Blocker**.
+
+El análisis identifica que el parámetro `telefono`, recibido mediante la petición HTTP, llega hasta la consulta SQL del método `historial()` sin estar parametrizado. De esta manera, detecta el recorrido del dato desde su entrada en la aplicación hasta su utilización vulnerable.
+
+**3. Severidad y justificación**
+
+He elegido una severidad **High (alta)** para esta vulnerabilidad. La puntuación obtenida en la calculadora CVSS es **7,5**, utilizando las siguientes métricas:
+
+- **AV:N (Network):** se puede explotar mediante una petición HTTP a la API.
+- **AC:L (Low):** no requiere condiciones especiales para realizar el ataque.
+- **PR:N (None):** no es necesario autenticarse ni disponer de permisos previos.
+- **UI:N (None):** no necesita la intervención de otro usuario.
+- **S:U (Unchanged):** el impacto se mantiene dentro del mismo ámbito de seguridad.
+- **C:H (High):** el impacto sobre la confidencialidad es alto, porque se puede acceder a las citas de distintos pacientes.
+- **I:N (None) y A:N (None):** no se ha demostrado que el ataque permita modificar datos o interrumpir el servicio.
+
+Considero adecuada la severidad alta porque permite acceder sin autenticación a información médica de todos los pacientes. Según el plan de ReservaSalud, el plazo máximo de corrección para una vulnerabilidad alta es de **7 días**.
+
+**4. Relación con la deuda técnica de C.4**
+
+En la C.4, SonarQube asignó al proyecto una calificación A en mantenibilidad y un ratio de deuda técnica del 0,7 %. Sin embargo, esta valoración no garantiza que el código sea seguro.
+
+La deuda técnica mide principalmente el esfuerzo estimado para corregir problemas de mantenibilidad, mientras que las vulnerabilidades de seguridad evalúan riesgos diferentes. Este caso demuestra que un proyecto puede tener una buena calificación de mantenibilidad y, al mismo tiempo, presentar una vulnerabilidad grave que expone información médica de sus pacientes.
+
+**5. Otro hallazgo de seguridad**
+
+SonarQube también ha detectado que las credenciales de PostgreSQL (`reservasalud:reservasalud`) están escritas directamente en la URL de conexión por defecto, en la línea 33 de `servicio_citas.py`. Este problema queda pendiente de revisión junto con la configuración y gestión de secretos del proyecto.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
