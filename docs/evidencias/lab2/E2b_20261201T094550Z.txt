@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E013 · repo=matteoconcio/reservasalud · rama=main · commit=d6b2036 · hora=2026-12-01T09:45:50Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":28461461,"name":"main protegida","target":"branch","source_type":"Repository","source":"matteoconcio/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5YKKi6zgGySZU","_links":{"self":{"href":"https://api.github.com/repos/matteoconcio/reservasalud/rulesets/28461461"},"html":{"href":"https://github.com/matteoconcio/reservasalud/rules/28461461"}},"created_at":"2026-12-01T10:12:35.930+01:00","updated_at":"2026-12-01T10:12:35.971+01:00"}]
+== CÓDIGO DE SALIDA: 0
