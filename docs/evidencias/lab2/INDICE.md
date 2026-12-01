@@ -9,3 +9,8 @@
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261201T100938Z.txt](E3_20261201T100938Z.txt) | `a545687` | https://github.com/matteoconcio/reservasalud/pull/7 |
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261201T143851Z.txt](E4_20261201T143851Z.txt) | `b2da593` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261201T145040Z.txt](E5_20261201T145040Z.txt) | `b2da593` |  |
+| E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261201T193137Z.txt](E7a_20261201T193137Z.txt) | `41a20f3` |  |
+| E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261201T193214Z.txt](E7b_20261201T193214Z.txt) | `41a20f3` |  |
+| E7b | Prueba de inyección SQL después de corregir | [E7b_20261201T193423Z.txt](E7b_20261201T193423Z.txt) | `41a20f3` |  |
+| E7c | Suite completa de caracterización después de corregir la inyección SQL | [E7c_20261201T193518Z.txt](E7c_20261201T193518Z.txt) | `41a20f3` |  |
+| E6 | Suite de caracterización completa en verde | [E6_20261201T193604Z.txt](E6_20261201T193604Z.txt) | `41a20f3` |  |
