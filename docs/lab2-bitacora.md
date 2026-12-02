@@ -349,6 +349,79 @@ La API acepta una cita de cardiología que comienza a las 19:30 y devuelve como 
 
 No he incluido una prueba automatizada de este caso porque depende de la hora actual del sistema (`datetime.now()`). Para reproducirlo de forma determinista sería necesario controlar o simular el reloj. El código contempla esta restricción y devuelve HTTP 409 con el mensaje `Solo se puede cancelar con 24 horas de antelación`.
 
+
 ## Sesión 3 (Partes G y H)
+
+### G.8 · Medición de las suites
+
+### Resultados E10a · Medición con Docker arrancado
+
+Se realizaron cinco ejecuciones de cada suite.
+
+| Suite | Pruebas | Tiempo medio | Tiempo por prueba |
+|---|---:|---:|---:|
+| Caracterización | 31 | 2,441 s | 78,7 ms |
+| Unitaria | 11 | 0,017 s | 1,6 ms |
+
+Evidencia: `E10a_20261202T143619Z.txt`.
+
+### Resultados E10b · Pruebas con Docker parado
+
+Se detuvieron los tres contenedores y se ejecutaron exclusivamente las pruebas unitarias.
+
+- Contenedores activos: ninguno.
+- Pruebas ejecutadas: 11.
+- Resultado: `11 passed, 31 deselected`.
+- Tiempo: 0,45 s.
+- Código de salida: 0.
+
+Evidencia: `E10b_20261202T143949Z.txt`.
+
+### Cálculo del rendimiento
+
+Datos utilizados:
+
+- N = 400
+- f = 0,9
+- tc = 78,7 ms
+- tu = 1,6 ms
+
+**Tiempo de la estrategia tradicional:**
+
+Ttodas = N × tc = 400 × 78,7 = 31.480 ms.
+
+**Tiempo de la estrategia piramidal:**
+
+Tpirámide = f × N × tu + (1 − f) × N × tc
+
+Tpirámide = 0,9 × 400 × 1,6 + 0,1 × 400 × 78,7
+
+Tpirámide = 576 + 3.148 = 3.724 ms.
+
+**Cociente:**
+
+31.480 / 3.724 = 8,45.
+
+La estrategia piramidal resulta aproximadamente 8,45 veces más rápida según este modelo.
+
+### G.8 · Reflexión
+
+### ¿Tu suite unitaria cumple la RC-3 del plan?
+
+Sí. Se han probado los cinco caminos de cancelación sin utilizar el reloj real:
+
+1. **La cita no existe:** se lanza `CitaNoEncontrada`.
+2. **La cita ya estaba cancelada:** se lanza `OperacionNoPermitida`.
+3. **La cita ya ha pasado:** se lanza `OperacionNoPermitida`.
+4. **Quedan menos de 24 horas:** se lanza `OperacionNoPermitida`.
+5. **Cancelación correcta:** cambia el estado de la cita y el Spy registra el SMS con el asunto «Cita cancelada».
+
+### ¿La prueba de las 24 horas es determinista ahora?
+
+Sí. Se inyecta un `RelojFijo` en los casos de uso. Para cancelar se utiliza un reloj distinto del empleado al reservar, calculado a partir del inicio de la cita y de una antelación exacta.
+
+Así se prueban los límites de 24 horas y 1 minuto, 24 horas exactas y 23 horas y 59 minutos sin depender de la hora real del sistema.
+
+En la Parte E, al depender del reloj real, no se podía controlar con precisión ese instante límite. Con la inyección de dependencias del reloj, las pruebas son ahora deterministas y reproducibles.
 
 ## Sesión 4 (Partes I y J)
