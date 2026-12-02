@@ -404,6 +404,16 @@ Tpirámide = 576 + 3.148 = 3.724 ms.
 
 La estrategia piramidal resulta aproximadamente 8,45 veces más rápida según este modelo.
 
+**Comprobación de sentido:**
+
+Se cumple que:
+
+1 < 8,45 < 78,7 / 1,6 ≈ 49,2.
+
+El cociente obtenido está entre 1 y la relación entre el coste de una prueba de caracterización y una unitaria, por lo que el resultado es coherente.
+
+Además, si f = 0, no se ejecutaría ninguna prueba unitaria y ambas fórmulas darían el mismo resultado: N × tc.
+
 ### G.8 · Reflexión
 
 ### ¿Tu suite unitaria cumple la RC-3 del plan?
