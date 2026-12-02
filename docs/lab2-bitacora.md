@@ -352,6 +352,26 @@ No he incluido una prueba automatizada de este caso porque depende de la hora ac
 
 ## Sesión 3 (Partes G y H)
 
+### G.2 · Flechas rojas convertidas en puertos
+
+Las tres dependencias externas identificadas como flechas rojas en el mapa de la Parte B se han convertido en puertos definidos en `dominio/puertos.py`. De esta forma, los casos de uso dependen de abstracciones y no de implementaciones concretas.
+
+| Flecha roja (B.4) | Puerto (`dominio/puertos.py`) | Adaptador real (`adaptadores/`) | Doble en las pruebas (`tests/unit/dobles.py`) |
+| ----------------- | ----------------------------- | ------------------------------- | --------------------------------------------- |
+| PostgreSQL | `RepositorioCitas` | `RepositorioCitasSQL` (`repositorio_sql.py`) | `RepositorioEnMemoria` |
+| SMTP (Mailpit) | `Notificador` | `NotificadorSMTP` (`notificador_smtp.py`) | `NotificadorEspia` |
+| Reloj del sistema | `Reloj` | `RelojSistema` (`reloj_sistema.py`) | `RelojFijo` |
+
+**¿Por qué el reloj es un puerto y no una simple llamada a `datetime.now()`?**
+
+El reloj es una dependencia externa porque proporciona información temporal que los casos de uso no controlan. Si se utiliza directamente `datetime.now()`, las pruebas dependen de la hora real del sistema y no pueden controlar con precisión el instante en el que se ejecuta una operación.
+
+Esto suponía un problema en la Parte E al probar la regla de cancelación con 24 horas de antelación: dependíamos del momento real de ejecución y no podíamos fijar de forma determinista el instante límite.
+
+Al convertir el reloj en un puerto e inyectar `RelojFijo` en las pruebas, podemos establecer una fecha y hora conocidas. Así, en `test_limite_de_24_horas` se comprueban de forma reproducible los casos de 24 horas y 1 minuto, exactamente 24 horas y 23 horas y 59 minutos, sin depender del reloj real.
+
+El reloj, la base de datos y el servicio SMTP tienen algo en común: son recursos externos que el dominio no controla. Por eso se representan mediante puertos, permitiendo sustituir sus implementaciones reales por dobles durante las pruebas y manteniendo el aislamiento del dominio.
+
 ### G.8 · Medición de las suites
 
 ### Resultados E10a · Medición con Docker arrancado
@@ -434,7 +454,7 @@ Así se prueban los límites de 24 horas y 1 minuto, 24 horas exactas y 23 horas
 
 En la Parte E, al depender del reloj real, no se podía controlar con precisión ese instante límite. Con la inyección de dependencias del reloj, las pruebas son ahora deterministas y reproducibles.
 
-### H
+### H.2 · Dependencias transitivas
 
 La prueba de fuego demuestra que las restricciones arquitectónicas deben comprobarse teniendo en cuenta las dependencias transitivas. Aunque no se modificó ningún archivo de la capa de aplicación, su contrato se rompió porque `aplicacion.citas` importa `dominio.modelos`, que pasó a depender directamente de `smtplib` y `sqlalchemy`.
 
