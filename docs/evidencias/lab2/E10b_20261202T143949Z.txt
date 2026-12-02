@@ -1,0 +1,28 @@
+== EVIDENCIA E10b · alumno=E013 · repo=matteoconcio/reservasalud · rama=test/pruebas-unitarias · commit=0976bd4 · hora=2026-12-02T14:39:49Z
+== QUÉ DEMUESTRA: Pruebas unitarias en verde con Docker parado
+== ORDEN: bash -c docker ps --format "{{.Names}}"; pytest -m "not caracterizacion" -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/matt/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/matt/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.9, anyio-4.16.0, cov-7.1.0
+collecting ... collected 42 items / 31 deselected / 11 selected
+
+tests/unit/test_api.py::test_cancelar_cita_inexistente_devuelve_404 PASSED [  9%]
+tests/unit/test_api.py::test_reservar_con_telefono_no_valido_devuelve_422 PASSED [ 18%]
+tests/unit/test_casos_de_uso.py::test_reserva_asigna_primer_profesional_libre_y_notifica PASSED [ 27%]
+tests/unit/test_casos_de_uso.py::test_segunda_reserva_a_la_misma_hora_va_al_siguiente PASSED [ 36%]
+tests/unit/test_casos_de_uso.py::test_limite_de_24_horas[24h-1min] PASSED [ 45%]
+tests/unit/test_casos_de_uso.py::test_limite_de_24_horas[24h-exactas] PASSED [ 54%]
+tests/unit/test_casos_de_uso.py::test_limite_de_24_horas[23h-59min] PASSED [ 63%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_inexistente_no_envia_sms PASSED [ 72%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_pasada_no_envia_sms PASSED [ 81%]
+tests/unit/test_casos_de_uso.py::test_cancelar_cita_ya_cancelada_no_envia_otro_sms PASSED [ 90%]
+tests/unit/test_casos_de_uso.py::test_sin_profesionales_libres_no_envia_sms_adicionales PASSED [100%]
+
+====================== 11 passed, 31 deselected in 0.45s =======================
+
+== CÓDIGO DE SALIDA: 0
