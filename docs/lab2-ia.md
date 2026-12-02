@@ -90,3 +90,46 @@ He leído la política de uso de IA de la asignatura.
 - **Dónde lo usé (parte, archivo o pregunta):** Paso A.7, `docs/lab2-ia.md`.
 - **Propósito (para qué lo necesitaba):** no olvidar ningún uso y copiar los prompts literales.
 - **Qué hace (con mis palabras; línea a línea si es corto):**
+  Claude me ayudó a organizar las declaraciones de uso de IA y a documentar los prompts, el código recibido, el propósito y la forma en que utilicé las respuestas durante el laboratorio.
+
+# Entrada 6
+
+-   **Herramienta:** Claude (claude.ai)
+
+-   **Prompt (literal, copiado tal cual):**
+
+    ``` text
+    Actúa como revisor senior de código Python. Revisa este archivo como si fuera un Pull Request.
+    Para cada problema indica: línea, principio o regla que incumple, gravedad (alta, media, baja)
+    y una propuesta concreta de cambio. Incluye diseño (SOLID), seguridad, pruebas y estilo.
+    ```
+
+-   **Código recibido (el fragmento, o la ruta del archivo donde
+    está):** `docs/evidencias/lab2/E8_revision-ia.md`, con 21
+    comentarios sobre `src/citas_api/servicio_citas.py`.
+
+-   **Dónde lo usé (parte, archivo o pregunta):** Parte F, apartado F.2,
+    revisión estructural asistida por IA.
+
+-   **Propósito (para qué lo necesitaba):** obtener una revisión del
+    código para identificar posibles violaciones de SOLID, problemas de
+    seguridad, errores de diseño, deficiencias en las pruebas y
+    problemas de estilo.
+
+-   **Qué hace (con mis palabras; línea a línea si es corto):**
+
+    Claude analizó el archivo `src/citas_api/servicio_citas.py` como si
+    fuera una revisión de Pull Request y generó 21 comentarios sobre
+    posibles problemas de seguridad, diseño, fiabilidad, pruebas y
+    mantenibilidad. Los comentarios incluyen la ubicación del problema,
+    su gravedad y una propuesta de mejora.
+
+    La revisión se realizó en la misma conversación en la que había
+    trabajado anteriormente el laboratorio, por lo que no fue un
+    análisis completamente independiente. Guardé el resultado íntegro en
+    `docs/evidencias/lab2/E8_revision-ia.md`. Después debo comprobar los
+    comentarios contra el código y las pruebas, clasificándolos como
+    correctos, discutibles o alucinaciones en el apartado F.3.
+
+-   **Evidencia de ejecución:** `docs/evidencias/lab2/E8_revision-ia.md`
+    (21 comentarios).

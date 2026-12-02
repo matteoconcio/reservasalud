@@ -14,3 +14,4 @@
 | E7b | Prueba de inyección SQL después de corregir | [E7b_20261201T193423Z.txt](E7b_20261201T193423Z.txt) | `41a20f3` |  |
 | E7c | Suite completa de caracterización después de corregir la inyección SQL | [E7c_20261201T193518Z.txt](E7c_20261201T193518Z.txt) | `41a20f3` |  |
 | E6 | Suite de caracterización completa en verde | [E6_20261201T193604Z.txt](E6_20261201T193604Z.txt) | `41a20f3` |  |
+| E8 | Revisión estructural asistida por IA: 21 comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `1118488` | |
