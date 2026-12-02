@@ -7,16 +7,16 @@
 | E2b | Ruleset activo en el repositorio | [E2b_20261201T094550Z.txt](E2b_20261201T094550Z.txt) | `d6b2036` | https://github.com/matteoconcio/reservasalud/pull/6 |
 | E0 | Docker accesible desde Ubuntu sin sudo (no puntúa) | [E0_20261201T094757Z.txt](E0_20261201T094757Z.txt) | `d6b2036` | https://github.com/matteoconcio/reservasalud/pull/6 |
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261201T100938Z.txt](E3_20261201T100938Z.txt) | `a545687` | https://github.com/matteoconcio/reservasalud/pull/7 |
-| E4 | Línea base de SonarQube Cloud en main | [E4_20261201T143851Z.txt](E4_20261201T143851Z.txt) | `b2da593` |  |
-| E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261201T145040Z.txt](E5_20261201T145040Z.txt) | `b2da593` |  |
-| E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261201T193137Z.txt](E7a_20261201T193137Z.txt) | `41a20f3` |  |
-| E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261201T193214Z.txt](E7b_20261201T193214Z.txt) | `41a20f3` |  |
-| E7b | Prueba de inyección SQL después de corregir | [E7b_20261201T193423Z.txt](E7b_20261201T193423Z.txt) | `41a20f3` |  |
-| E7c | Suite completa de caracterización después de corregir la inyección SQL | [E7c_20261201T193518Z.txt](E7c_20261201T193518Z.txt) | `41a20f3` |  |
-| E6 | Suite de caracterización completa en verde | [E6_20261201T193604Z.txt](E6_20261201T193604Z.txt) | `41a20f3` |  |
-| E8 | Revisión estructural asistida por IA: 21 comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `1118488` | |
+| E4 | Línea base de SonarQube Cloud en main | [E4_20261201T143851Z.txt](E4_20261201T143851Z.txt) | `b2da593` | https://github.com/matteoconcio/reservasalud/pull/8 |
+| E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261201T145040Z.txt](E5_20261201T145040Z.txt) | `b2da593` | https://github.com/matteoconcio/reservasalud/pull/8 |
+| E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261201T193137Z.txt](E7a_20261201T193137Z.txt) | `41a20f3` | https://github.com/matteoconcio/reservasalud/pull/11 |
+| E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261201T193214Z.txt](E7b_20261201T193214Z.txt) | `41a20f3` | https://github.com/matteoconcio/reservasalud/pull/11 |
+| E7b | Prueba de inyección SQL después de corregir | [E7b_20261201T193423Z.txt](E7b_20261201T193423Z.txt) | `41a20f3` | https://github.com/matteoconcio/reservasalud/pull/11 |
+| E7c | Suite completa de caracterización después de corregir la inyección SQL | [E7c_20261201T193518Z.txt](E7c_20261201T193518Z.txt) | `41a20f3` | https://github.com/matteoconcio/reservasalud/pull/11 |
+| E6 | Suite de caracterización completa en verde | [E6_20261201T193604Z.txt](E6_20261201T193604Z.txt) | `41a20f3` | https://github.com/matteoconcio/reservasalud/pull/11 |
+| E8 | Revisión estructural asistida por IA: 21 comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `1118488` |https://github.com/matteoconcio/reservasalud/pull/12 |
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261202T141022Z.txt](E9_20261202T141022Z.txt) | `ac5f431` | https://github.com/matteoconcio/reservasalud/pull/13  |
 | E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261202T143619Z.txt](E10a_20261202T143619Z.txt) | `0976bd4` | https://github.com/matteoconcio/reservasalud/pull/14 |
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261202T143949Z.txt](E10b_20261202T143949Z.txt) | `0976bd4` | https://github.com/matteoconcio/reservasalud/pull/14 |
-| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261202T153509Z.txt](E11a_20261202T153509Z.txt) | `50e267b` |  |
-| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261202T153639Z.txt](E11b_20261202T153639Z.txt) | `50e267b` |  |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261202T153509Z.txt](E11a_20261202T153509Z.txt) | `50e267b` | https://github.com/matteoconcio/reservasalud/pull/16 |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261202T153639Z.txt](E11b_20261202T153639Z.txt) | `50e267b` | https://github.com/matteoconcio/reservasalud/pull/16 |
