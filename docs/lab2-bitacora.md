@@ -434,4 +434,10 @@ Así se prueban los límites de 24 horas y 1 minuto, 24 horas exactas y 23 horas
 
 En la Parte E, al depender del reloj real, no se podía controlar con precisión ese instante límite. Con la inyección de dependencias del reloj, las pruebas son ahora deterministas y reproducibles.
 
+### H
+
+La prueba de fuego demuestra que las restricciones arquitectónicas deben comprobarse teniendo en cuenta las dependencias transitivas. Aunque no se modificó ningún archivo de la capa de aplicación, su contrato se rompió porque `aplicacion.citas` importa `dominio.modelos`, que pasó a depender directamente de `smtplib` y `sqlalchemy`.
+
+Esto evidencia que una capa puede adquirir dependencias prohibidas indirectamente a través de otra capa. Por tanto, no basta con revisar las importaciones directas de cada módulo: es necesario analizar el grafo completo de dependencias. Al retirar las importaciones temporales, los tres contratos volvieron a cumplirse.
+
 ## Sesión 4 (Partes I y J)
