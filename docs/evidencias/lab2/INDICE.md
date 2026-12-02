@@ -18,3 +18,5 @@
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261202T141022Z.txt](E9_20261202T141022Z.txt) | `ac5f431` | https://github.com/matteoconcio/reservasalud/pull/13  |
 | E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261202T143619Z.txt](E10a_20261202T143619Z.txt) | `0976bd4` | https://github.com/matteoconcio/reservasalud/pull/14 |
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261202T143949Z.txt](E10b_20261202T143949Z.txt) | `0976bd4` | https://github.com/matteoconcio/reservasalud/pull/14 |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261202T153509Z.txt](E11a_20261202T153509Z.txt) | `50e267b` |  |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261202T153639Z.txt](E11b_20261202T153639Z.txt) | `50e267b` |  |
