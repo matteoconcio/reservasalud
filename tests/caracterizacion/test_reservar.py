@@ -164,7 +164,7 @@ def test_cardiologia_10_00_y_10_15(cliente):
     # Issue #9: la API asigna el mismo profesional a las citas de
     # las 10:00 y las 10:15, aunque cardiología dura 45 minutos.
     # Ambas citas se solapan, algo que no debería ocurrir en una clínica.
-    
+
     # Comprobar
     assert r1.status_code == 201
     assert r2.status_code == 201
