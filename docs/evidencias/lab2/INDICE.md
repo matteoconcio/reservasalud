@@ -15,3 +15,6 @@
 | E7c | Suite completa de caracterización después de corregir la inyección SQL | [E7c_20261201T193518Z.txt](E7c_20261201T193518Z.txt) | `41a20f3` |  |
 | E6 | Suite de caracterización completa en verde | [E6_20261201T193604Z.txt](E6_20261201T193604Z.txt) | `41a20f3` |  |
 | E8 | Revisión estructural asistida por IA: 21 comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `1118488` | |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261202T141022Z.txt](E9_20261202T141022Z.txt) | `ac5f431` | https://github.com/matteoconcio/reservasalud/pull/13  |
+| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261202T143619Z.txt](E10a_20261202T143619Z.txt) | `0976bd4` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261202T143949Z.txt](E10b_20261202T143949Z.txt) | `0976bd4` |  |
