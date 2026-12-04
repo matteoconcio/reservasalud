@@ -24,3 +24,4 @@
 | E13b | G1 y G2 en verde tras eliminar python-multipart | [E13b_20261204T221533Z.txt](E13b_20261204T221533Z.txt) | `86e63dd` | https://github.com/matteoconcio/reservasalud/actions/runs/47435996489 |
 | E12a | Gitleaks detecta un token ficticio y redacta el secreto; el hook bloquea la operación | [E12a_20261204T225750Z.txt](E12a_20261204T225750Z.txt) | `7f3301f` |  |
 | E12b | Gitleaks permite pasar el análisis de todos los archivos del repositorio al no encontrar secretos | [E12b_20261204T225953Z.txt](E12b_20261204T225953Z.txt) | `7f3301f` |  |
+| E14a | Semgrep detecta la consulta SQL construida mediante f-string con dos reglas bloqueantes | [E14a_20261204T231757Z.txt](E14a_20261204T231757Z.txt) | `092ee51` |  |
