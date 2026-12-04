@@ -1,0 +1,25 @@
+== EVIDENCIA E13b · alumno=E013 · repo=matteoconcio/reservasalud · rama=ci/gates-g0-g2 · commit=86e63dd · hora=2026-12-04T22:15:33Z
+== QUÉ DEMUESTRA: G1 y G2 en verde tras eliminar python-multipart
+== ORDEN: bash -c gh run view 47435996489; gh pr checks 20
+
+
+✓ ci/gates-g0-g2 Calidad matteoconcio/reservasalud#20 · 47435996489
+Triggered via pull_request about 2 minutes ago
+
+JOBS
+✓ G1 · SAST (Semgrep) in 21s (ID 145401176241)
+✓ G1 · SCA (Trivy) in 16s (ID 145401176658)
+✓ G1 · Build, estilo, arquitectura y pruebas in 42s (ID 145401176912)
+✓ G2 · SonarQube Cloud (Sonar way) in 1m2s (ID 145401582078)
+
+ARTIFACTS
+cobertura
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/matteoconcio/reservasalud/actions/runs/47435996489
+G1 · Build, estilo, arquitectura y pruebas	pass	42s	https://github.com/matteoconcio/reservasalud/actions/runs/47435996489/job/145401176912
+G1 · SAST (Semgrep)	pass	21s	https://github.com/matteoconcio/reservasalud/actions/runs/47435996489/job/145401176241
+G1 · SCA (Trivy)	pass	16s	https://github.com/matteoconcio/reservasalud/actions/runs/47435996489/job/145401176658
+G2 · SonarQube Cloud (Sonar way)	pass	1m2s	https://github.com/matteoconcio/reservasalud/actions/runs/47435996489/job/145401582078
+
+== CÓDIGO DE SALIDA: 0
