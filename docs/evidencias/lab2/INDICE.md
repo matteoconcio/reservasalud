@@ -21,7 +21,8 @@
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261202T153509Z.txt](E11a_20261202T153509Z.txt) | `50e267b` | https://github.com/matteoconcio/reservasalud/pull/16 |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261202T153639Z.txt](E11b_20261202T153639Z.txt) | `50e267b` | https://github.com/matteoconcio/reservasalud/pull/16 |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261204T213456Z.txt](E13a_20261204T213456Z.txt) | `a40738a` | https://github.com/matteoconcio/reservasalud/actions/runs/47429486762 |
-| E13b | G1 y G2 en verde tras eliminar python-multipart | [E13b_20261204T221533Z.txt](E13b_20261204T221533Z.txt) | `86e63dd` | https://github.com/matteoconcio/reservasalud/actions/runs/47435996489 |
+| E13b | G1 y G2 en verde; coincide con la actualización de Dependabot y la eliminación posterior | [E13b_20261204T221533Z.txt](E13b_20261204T221533Z.txt) | `86e63dd` | https://github.com/matteoconcio/reservasalud/actions/runs/47435996489 |
 | E12a | Gitleaks detecta un token ficticio y redacta el secreto; el hook bloquea la operación | [E12a_20261204T225750Z.txt](E12a_20261204T225750Z.txt) | `7f3301f` |  |
 | E12b | Gitleaks permite pasar el análisis de todos los archivos del repositorio al no encontrar secretos | [E12b_20261204T225953Z.txt](E12b_20261204T225953Z.txt) | `7f3301f` |  |
+| E12c | Gitleaks, Ruff e import-linter pasan en una misma ejecución | [E12c_20261204T233437Z.txt](E12c_20261204T233437Z.txt) | `d508e42` (base de la prueba) |  |
 | E14a | Semgrep detecta la consulta SQL construida mediante f-string con dos reglas bloqueantes | [E14a_20261204T231757Z.txt](E14a_20261204T231757Z.txt) | `092ee51` |  |
