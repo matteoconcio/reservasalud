@@ -225,15 +225,15 @@ Durante el Lab 2 se implantaron los gates G0–G3. Los controles de arquitectura
 
 | Gate | Criterio | Umbral | Acción | Responsable | Evidencia |
 |---|---|---|---|---|---|
-| G0 · Antes del commit · Implantado | Estilo, formato, integridad de archivos, detección de secretos y contratos de arquitectura. | Ruff check y format, controles de pre-commit, Gitleaks e import-linter sin errores. | Hard: bloquear el commit si falla un hook. | Autor del cambio. | `.pre-commit-config.yaml`; E12a (Gitleaks) y E12b (import-linter), documentadas en la PR #24 pendiente de aprobación. |
-| G1 · Pull Request · Implantado | Build, estilo, arquitectura, pruebas, SAST y análisis de dependencias. | Build, Ruff, import-linter y pytest correctos; Semgrep sin hallazgos (`--error`); Trivy sin vulnerabilidades HIGH o CRITICAL con corrección disponible (`ignore-unfixed: true`). | Hard: bloquear la integración si falla cualquiera de los checks obligatorios. | Autor y revisor. | Checks `G1 · Build, estilo, arquitectura y pruebas`, `G1 · SAST (Semgrep)` y `G1 · SCA (Trivy)`; E13a, E13b y E14a (esta última en la PR #24 pendiente de aprobación). |
+| G0 · Antes del commit · Implantado | Estilo, formato, integridad de archivos, detección de secretos y contratos de arquitectura. | Ruff check y format, controles de pre-commit, Gitleaks e import-linter sin errores. | Hard: bloquear el commit si falla un hook. | Autor del cambio. | `.pre-commit-config.yaml`; E12a (Gitleaks) y E12b (import-linter), integradas en el repositorio mediante PR #24. |
+| G1 · Pull Request · Implantado | Build, estilo, arquitectura, pruebas, SAST y análisis de dependencias. | Build, Ruff, import-linter y pytest correctos; Semgrep sin hallazgos (`--error`); Trivy sin vulnerabilidades HIGH o CRITICAL con corrección disponible (`ignore-unfixed: true`). | Hard: bloquear la integración si falla cualquiera de los checks obligatorios. | Autor y revisor. | Checks `G1 · Build, estilo, arquitectura y pruebas`, `G1 · SAST (Semgrep)` y `G1 · SCA (Trivy)`; E13a, E13b y E14a, integradas en el repositorio mediante PR #24. |
 | G2 · Calidad del código · Implantado | Calidad del código nuevo mediante Clean as You Code. | Quality Gate Sonar way: sin issues nuevos; Security Hotspots nuevos revisados; cobertura del código nuevo ≥ 80 % y duplicación ≤ 3 %. | Hard: no integrar si no se supera el Quality Gate. | Autor y responsable de calidad. | Check `G2 · SonarQube Cloud (Sonar way)`, configurado para esperar el veredicto del Quality Gate hasta 300 segundos. |
 | G3 · Revisión de código · Implantado | Aprobación de un propietario del código. | Al menos una aprobación válida de un Code Owner distinto del autor. | Hard: impedir la integración sin aprobación. | Revisor asignado y propietario del código. | `.github/CODEOWNERS` y ruleset de GitHub con aprobación obligatoria; E14b y E14c (PR #23). |
 | G4 · Planificado (Lab 4) | Control de despliegue y gestión de cambios. | Se definirán los criterios de aceptación y verificación del despliegue en el Lab 4. | Pendiente de definición en el Lab 4. | Equipo de desarrollo y responsable de despliegue. | Evidencias del proceso de despliegue. |
 | G5 · Planificado (Lab 3) | Verificación de la calidad de las pruebas. | Se definirán los umbrales de pruebas y cobertura en el Lab 3. | Pendiente de definición en el Lab 3. | Autor del cambio y responsable de pruebas. | Resultados de pruebas y métricas de calidad. |
 | G6 · Planificado (Lab 5) | Objetivos de nivel de servicio y fiabilidad. | Se definirán los SLI y SLO en el Lab 5. | Pendiente de definición en el Lab 5. | Equipo de desarrollo y responsable de calidad. | Métricas de servicio e informes de observabilidad. |
 
-Los gates G0–G3 quedaron implantados durante el Lab 2 y sus controles están configurados en el repositorio. Las evidencias de las pruebas de fuego E12a, E12b y E14a están documentadas en la PR #24, todavía pendiente de aprobación e integración. Los umbrales y acciones de G4–G6 siguen siendo provisionales y deberán concretarse en sus respectivos laboratorios antes de considerarse implantados.
+Los gates G0–G3 quedaron implantados durante el Lab 2 y sus controles están configurados en el repositorio. Las evidencias de las pruebas de fuego E12a, E12b y E14a están integradas en el repositorio mediante PR #24. Los umbrales y acciones de G4–G6 siguen siendo provisionales y deberán concretarse en sus respectivos laboratorios antes de considerarse implantados.
 
 
 ## 8. Seguridad y cadena de suministro · Lab 2 y Lab 4
@@ -321,6 +321,8 @@ La calificación de mantenibilidad A y el ratio de deuda técnica del 0,7 % no r
 
 Los resultados de las herramientas de análisis, las pruebas y las revisiones se conservarán como evidencias en el repositorio.
 
+El análisis de SonarQube Cloud ejecutado sobre `main` después de integrar la PR #25 superó el Quality Gate Sonar way (ejecución de GitHub Actions `48117369543`, del 8 de diciembre de 2026). En la regla `secrets:S6698`, las tres incidencias revisadas en `compose.yaml`, `src/citas_api/api/app.py` y `src/citas_api/servicio_citas.py` figuran como `Fixed` en SonarCloud. Este estado acredita la resolución de los hallazgos en el análisis, pero no sustituye la rotación de la credencial PostgreSQL.
+
 En el Lab 5 se ampliará esta sección con las métricas de servicio y los informes de observabilidad.
 
 ## 13. Riesgos · Lab 2
@@ -329,7 +331,7 @@ En el Lab 5 se ampliará esta sección con las métricas de servicio y los infor
 |---|---|---|---|---|
 | R-1 | Concentración histórica del conocimiento y de los cambios en una sola persona. | Alta | Alto | Mantener documentación técnica, revisiones cruzadas y distribución del conocimiento mediante Pull Requests. |
 | R-2 | Regresiones durante la evolución de las operaciones de reserva y cancelación. | Alta | Alto | Mantener pruebas de caracterización y unitarias, limitar la complejidad de los métodos nuevos o refactorizados a un máximo de 10 y refactorizar progresivamente cuando sea necesario. |
-| R-3 | Vulnerabilidades de seguridad en el código y en la gestión de secretos. | Alta | Alto | La retirada del secreto del código está propuesta en la PR #25; queda pendiente su integración y la rotación de la credencial afectada. Mantener Semgrep, Trivy, Gitleaks y la revisión de código; respetar los plazos de corrección de la sección 8. |
+| R-3 | Vulnerabilidades de seguridad en el código y en la gestión de secretos. | Alta | Alto | La retirada del secreto del código se integró mediante la PR #25. Las tres incidencias `secrets:S6698` revisadas en SonarCloud figuran como `Fixed` en `main`. Sigue pendiente rotar la contraseña PostgreSQL y verificar que la configuración utiliza la nueva credencial. Mantener Semgrep, Trivy, Gitleaks y la revisión de código; respetar los plazos de corrección de la sección 8. |
 | R-4 | Cambios que alteren accidentalmente el comportamiento de las reservas o cancelaciones. | Media | Alto | Mantener las pruebas de caracterización y las pruebas unitarias de `CancelarCita` (42 pruebas automatizadas recopiladas) y ejecutarlas antes de integrar los cambios. |
 | R-5 | Fallos en la interacción entre los adaptadores externos y los casos de uso. | Media | Medio | Mantener la separación entre dominio, aplicación y adaptadores, los puertos y los dobles de prueba; verificar los contratos mediante import-linter. |
 
