@@ -314,6 +314,17 @@ La deuda técnica mide principalmente el esfuerzo estimado para corregir problem
 
 SonarQube también ha detectado que las credenciales de PostgreSQL (`reservasalud:reservasalud`) están escritas directamente en la URL de conexión por defecto, en la línea 33 de `servicio_citas.py`. Este problema queda pendiente de revisión junto con la configuración y gestión de secretos del proyecto.
 
+### E14a · Dos defensas frente a la inyección SQL
+
+La evidencia E14a documenta una prueba de fuego en G1 sobre la construcción de consultas SQL mediante cadenas. El mismo problema queda detectado por dos controles independientes:
+
+- **Análisis estático (Semgrep):** la regla `semgrep.sql-construida-con-cadenas` detecta el patrón de SQL construido mediante cadenas y hace fallar el check SAST.
+- **Prueba dinámica (pytest):** `test_historial_no_es_vulnerable_a_inyeccion_sql` envía un identificador manipulado (`x' OR '1'='1`) al endpoint del historial. La prueba esperaba una lista vacía, pero recibió una cita, por lo que falla y evidencia el comportamiento vulnerable.
+
+En esa ejecución, 41 pruebas pasaron y esta prueba de seguridad falló. Trivy terminó correctamente y SonarQube se omitió al fallar G1. Por tanto, Semgrep y la prueba dinámica detectaron el mismo problema desde perspectivas diferentes: análisis estático del código y comprobación del comportamiento observable.
+
+Evidencia: `docs/evidencias/lab2/E14a_20261208T120427Z.txt`. Commit probado: `bd00d02`; ejecución de GitHub Actions: `48054531764`.
+
 ## Sesión 2 (Partes D a F)
 
 ### E.3 · Particiones de equivalencia y valores límite

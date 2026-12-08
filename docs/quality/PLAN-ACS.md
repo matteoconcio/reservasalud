@@ -51,8 +51,7 @@ Las características prioritarias, basadas en ISO/IEC 25010:2023, son:
 
 - **Seguridad:** proteger la confidencialidad de los datos personales y de salud.
 - **Fiabilidad:** garantizar que las operaciones de reserva y cancelación se comporten correctamente.
-- **Mantenibilidad:** facilitar la comprensión, modificación y evolución del código.
-- **Capacidad para ser probado:** permitir comprobar el comportamiento mediante pruebas automatizadas.
+- **Mantenibilidad:** facilitar la comprensión, modificación y evolución del código, incluida la capacidad para ser probado mediante pruebas automatizadas.
 - **Interacción:** ofrecer respuestas y notificaciones coherentes con las operaciones realizadas.
 
 ### 1.4 Requisitos de calidad (RC-n)
@@ -61,14 +60,14 @@ Las características prioritarias, basadas en ISO/IEC 25010:2023, son:
 |---|---|---|---|
 | RC-1 | Seguridad · Confidencialidad | 0 vulnerabilidades altas o críticas abiertas fuera del plazo establecido en la sección 8. | Semgrep y Trivy en G1; SonarQube Cloud en G2. |
 | RC-2 | Mantenibilidad · Modularidad | 0 contratos de arquitectura rotos en la rama `main`. | import-linter, ejecutado localmente mediante pre-commit y en el check obligatorio de G1. |
-| RC-3 | Mantenibilidad · Capacidad para ser probado | Los escenarios relevantes de cancelación deben disponer de pruebas unitarias reproducibles, sin depender de una base de datos, red ni reloj real. | Pruebas unitarias de `CancelarCita`, utilizando dobles de repositorio, notificador y reloj. |
+| RC-3 | Mantenibilidad · Capacidad para ser probado | Cubrir los 5/5 caminos independientes de cancelación mediante pruebas unitarias reproducibles, sin depender de una base de datos, red ni reloj real. La línea base era de 2/5 caminos probables sin controlar el reloj. | Pruebas unitarias de `CancelarCita`, utilizando dobles de repositorio, notificador y reloj. Resultado: 5/5 caminos cubiertos mediante `RelojFijo`. |
 | RC-4 | Fiabilidad · Disponibilidad | La operación «Reservar cita» deberá alcanzar una disponibilidad mínima del 99,5 % mensual, considerando las solicitudes válidas y excluyendo los errores atribuibles al cliente. | Pendiente: Lab 5. Se medirá mediante un SLI de disponibilidad y se verificará el SLO con métricas de servicio. |
 | RC-5 | Mantenibilidad · Analizabilidad | La complejidad ciclomática de cada método nuevo o refactorizado no deberá superar 10. | Por ahora, se comprobará manualmente en cada Pull Request mediante la orden de Ruff utilizada en la C.2, seleccionando la regla C901: `ruff check --select C901`. |
-| RC-6 | Mantenibilidad · Deuda técnica | El ratio de deuda técnica del código nuevo debe ser igual o inferior al 5 %. | SonarQube Cloud, análisis del código nuevo en G2. |
+| RC-6 | Mantenibilidad · Modificabilidad | El ratio de deuda técnica del código nuevo debe ser igual o inferior al 5 %, como indicador cuantitativo de mantenibilidad. | SonarQube Cloud, análisis del código nuevo en G2. |
 
 Justificación de los umbrales y relación con la línea base:
 
-Los requisitos RC-1 y RC-2 establecen controles de seguridad y modularidad. RC-3 garantiza que las reglas de negocio de cancelación y sus efectos secundarios se puedan verificar mediante pruebas unitarias reproducibles, con dependencias controladas. RC-4 establece un objetivo de disponibilidad para la operación de reserva, cuya medición se desarrollará en el Lab 5. RC-5 limita la complejidad ciclomática de los métodos nuevos o refactorizados, mientras que RC-6 controla la deuda técnica del código nuevo.
+Los requisitos RC-1 y RC-2 establecen controles de seguridad y modularidad. RC-3 parte de una línea base de 2 de los 5 caminos independientes de cancelación que podían probarse sin controlar el reloj. Tras introducir la inyección del reloj y utilizar dobles de las dependencias, se cubren los 5 caminos mediante pruebas unitarias deterministas y reproducibles. RC-4 establece un objetivo de disponibilidad para la operación de reserva, cuya medición se desarrollará en el Lab 5. RC-5 limita la complejidad ciclomática de los métodos nuevos o refactorizados. RC-6 utiliza el ratio de deuda técnica del código nuevo como indicador cuantitativo relacionado con su modificabilidad.
 
 Los requisitos se apoyan en la línea base obtenida en la Parte C y se revisarán cuando se disponga de nuevas mediciones y evidencias.
 
