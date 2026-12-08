@@ -27,4 +27,4 @@
 | E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261208T120427Z.txt](E14a_20261208T120427Z.txt) | `bd00d02` | https://github.com/matteoconcio/reservasalud/actions/runs/48054531764 |
 | E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261208T125703Z.txt](E14b_20261208T125703Z.txt) | `269e2a8` | https://github.com/matteoconcio/reservasalud/pull/23 |
 | E14c | G3: estado del PR sin aprobación | [E14c_20261208T125744Z.txt](E14c_20261208T125744Z.txt) | `269e2a8` | https://github.com/matteoconcio/reservasalud/pull/23 |
-| E15 | Validación final de CI tras la rotación de credenciales: G1 y G2 superados en el commit 5efe354 | [E15_20261208T203729Z.txt](E15_20261208T203729Z.txt) | `5efe354` | https://github.com/matteoconcio/reservasalud/actions/runs/48136171520 |
+| E14d | Validación final de CI tras la rotación de credenciales: G1 y G2 superados en el commit 5efe354 | [E14d_20261208T203729Z.txt](E14d_20261208T203729Z.txt) | `5efe354` | https://github.com/matteoconcio/reservasalud/actions/runs/48136171520 |

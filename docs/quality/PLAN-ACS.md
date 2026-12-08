@@ -295,17 +295,17 @@ Los siguientes valores corresponden al diagnóstico realizado en la Parte C.
 
 | Métrica | Línea base (Lab 2) | Objetivo o referencia | v1.0.0 |
 |---|---:|---|---|
-| Lines of Code | 431 líneas | Métrica de tamaño, sin umbral de aceptación propio. | |
-| Maintainability Rating | A | Mantener la calificación A. | |
-| Maintainability Issues | 10 | Evitar introducir nuevas incidencias de mantenibilidad. | |
-| Technical Debt | 89 minutos (1 h 29 min) | Reducir la deuda técnica. | |
-| Technical Debt Ratio | 0,7 % | ≤ 5 % en código nuevo. | |
+| Lines of Code | 431 líneas | Métrica de tamaño, sin umbral de aceptación propio. | 408 NCLOC. |
+| Maintainability Rating | A | Mantener la calificación A. | A. |
+| Maintainability Issues | 10 | Evitar introducir nuevas incidencias de mantenibilidad. | 1 Code Smell. |
+| Technical Debt | 89 minutos (1 h 29 min) | Reducir la deuda técnica. | 5 minutos. |
+| Technical Debt Ratio | 0,7 % | ≤ 5 % en código nuevo. | 0,0 %. |
 | Security Issues (dashboard inicial C.1) | 0 | Contrastar con los resultados del análisis detallado de seguridad. | |
-| Vulnerabilidades detectadas (análisis detallado E4) | 7, incluida una vulnerabilidad Blocker por inyección SQL. | 0 vulnerabilidades altas o críticas abiertas fuera del plazo establecido en la sección 8. | |
-| Security Review Rating | A | Mantener la revisión de seguridad. | |
-| Security Rating | — | Mejorar la calificación de seguridad. | |
-| Security Hotspots | Sin recuento visible en el dashboard. | Revisar los hotspots detectados. | |
-| Duplications | Sin datos disponibles. | ≤ 3 % en código nuevo según Sonar way. | |
+| Vulnerabilidades detectadas (análisis detallado E4) | 7, incluida una vulnerabilidad Blocker por inyección SQL. | 0 vulnerabilidades altas o críticas abiertas fuera del plazo establecido en la sección 8. | 0 (SonarQube Cloud). |
+| Security Review Rating | A | Mantener la revisión de seguridad. | A. |
+| Security Rating | — | Mejorar la calificación de seguridad. | A. |
+| Security Hotspots | Sin recuento visible en el dashboard. | Revisar los hotspots detectados. | 0. |
+| Duplications | Sin datos disponibles. | ≤ 3 % en código nuevo según Sonar way. | 0,0 %. |
 | Complejidad ciclomática de `reservar` (implementación de la línea base) | 13 | ≤ 10 para métodos nuevos o refactorizados. | No comparable: método sustituido durante la refactorización. |
 | Complejidad ciclomática de `cancelar` (implementación de la línea base) | 5 | Mantener métodos comprensibles y verificables. | No comparable: caso de uso sustituido por `CancelarCita` durante la refactorización. |
 | Complejidad ciclomática máxima (V(G)) | — | ≤ 10 para métodos nuevos o refactorizados. | 8 (`validar_solicitud`; 9 funciones analizadas por Ruff). |
@@ -323,7 +323,10 @@ Los resultados de las herramientas de análisis, las pruebas y las revisiones se
 
 El análisis de SonarQube Cloud ejecutado sobre `main` después de integrar la PR #25 superó el Quality Gate Sonar way (ejecución de GitHub Actions `48117369543`, del 8 de diciembre de 2026). En la regla `secrets:S6698`, las tres incidencias revisadas en `compose.yaml`, `src/citas_api/api/app.py` y `src/citas_api/servicio_citas.py` figuran como `Fixed` en SonarCloud.
 
-La credencial PostgreSQL se rotó en el entorno local mediante actualización de la contraseña del rol y se verificó una conexión autenticada con la nueva credencial. Se actualizó `.env` (excluido de Git) y `compose.yaml` pasó a exigir `POSTGRES_PASSWORD` y `DATABASE_URL` mediante variables de entorno, sin valores literales. La API se recreó y respondió correctamente en `/docs`. La suite local pasó con 42 pruebas y los 10 hooks de pre-commit finalizaron correctamente. La validación posterior en CI quedó registrada en E15: el workflow `Calidad` (ejecución [48136171520](https://github.com/matteoconcio/reservasalud/actions/runs/48136171520)) finalizó con resultado `success` en el commit `5efe354`, con los cuatro jobs de G1 y G2 superados.
+El análisis de SonarQube Cloud ejecutado sobre `main` después de integrar la PR #26 corresponde al commit `4cb243b8f26d181aa7f612eadc4af07654c07e45` (8 de diciembre de 2026, 22:41:33 UTC). El Quality Gate Sonar way finalizó con resultado `OK`. Las métricas registradas fueron: 408 líneas de código (NCLOC), calificación de mantenibilidad A, 1 Code Smell, 5 minutos de deuda técnica (ratio 0,0 %), 0 bugs, 0 vulnerabilidades, Security Rating A, Security Review Rating A, 0 Security Hotspots, duplicación 0,0 % y cobertura 98,6 %. Estos valores corresponden al análisis de ese commit y pueden consultarse en [el panel de ReservaSalud en SonarQube Cloud](https://sonarcloud.io/dashboard?id=matteoconcio_reservasalud).
+
+
+La credencial PostgreSQL se rotó en el entorno local mediante actualización de la contraseña del rol y se verificó una conexión autenticada con la nueva credencial. Se actualizó `.env` (excluido de Git) y `compose.yaml` pasó a exigir `POSTGRES_PASSWORD` y `DATABASE_URL` mediante variables de entorno, sin valores literales. La API se recreó y respondió correctamente en `/docs`. La suite local pasó con 42 pruebas y los 10 hooks de pre-commit finalizaron correctamente. La validación posterior en CI quedó registrada en E14d: el workflow `Calidad` (ejecución [48136171520](https://github.com/matteoconcio/reservasalud/actions/runs/48136171520)) finalizó con resultado `success` en el commit `5efe354`, con los cuatro jobs de G1 y G2 superados.
 
 En el Lab 5 se ampliará esta sección con las métricas de servicio y los informes de observabilidad.
 
@@ -333,7 +336,7 @@ En el Lab 5 se ampliará esta sección con las métricas de servicio y los infor
 |---|---|---|---|---|
 | R-1 | Concentración histórica del conocimiento y de los cambios en una sola persona. | Alta | Alto | Mantener documentación técnica, revisiones cruzadas y distribución del conocimiento mediante Pull Requests. |
 | R-2 | Regresiones durante la evolución de las operaciones de reserva y cancelación. | Alta | Alto | Mantener pruebas de caracterización y unitarias, limitar la complejidad de los métodos nuevos o refactorizados a un máximo de 10 y refactorizar progresivamente cuando sea necesario. |
-| R-3 | Vulnerabilidades de seguridad en el código y en la gestión de secretos. | Alta | Alto | La retirada del secreto del código se integró mediante la PR #25 y las tres incidencias `secrets:S6698` revisadas en SonarCloud figuran como `Fixed` en `main`. La contraseña PostgreSQL se rotó y verificó en el entorno local; `.env` permanece excluido de Git y `compose.yaml` exige las credenciales mediante variables de entorno. Se eliminaron las credenciales predeterminadas del fixture y se configuró `DATABASE_URL` en el job de pruebas de CI. La suite local pasó (42 pruebas) y los 10 hooks de pre-commit finalizaron correctamente. El workflow de CI quedó validado en E15 (ejecución `48136171520`): los cuatro jobs de G1 y G2 finalizaron correctamente en el commit `5efe354`. Mantener Semgrep, Trivy, Gitleaks y la revisión de código; respetar los plazos de corrección de la sección 8. |
+| R-3 | Vulnerabilidades de seguridad en el código y en la gestión de secretos. | Alta | Alto | La retirada del secreto del código se integró mediante la PR #25 y las tres incidencias `secrets:S6698` revisadas en SonarCloud figuran como `Fixed` en `main`. La contraseña PostgreSQL se rotó y verificó en el entorno local; `.env` permanece excluido de Git y `compose.yaml` exige las credenciales mediante variables de entorno. Se eliminaron las credenciales predeterminadas del fixture y se configuró `DATABASE_URL` en el job de pruebas de CI. La suite local pasó (42 pruebas) y los 10 hooks de pre-commit finalizaron correctamente. El workflow de CI quedó validado en E14d (ejecución `48136171520`): los cuatro jobs de G1 y G2 finalizaron correctamente en el commit `5efe354`. Mantener Semgrep, Trivy, Gitleaks y la revisión de código; respetar los plazos de corrección de la sección 8. |
 | R-4 | Cambios que alteren accidentalmente el comportamiento de las reservas o cancelaciones. | Media | Alto | Mantener las pruebas de caracterización y las pruebas unitarias de `CancelarCita` (42 pruebas automatizadas recopiladas) y ejecutarlas antes de integrar los cambios. |
 | R-5 | Fallos en la interacción entre los adaptadores externos y los casos de uso. | Media | Medio | Mantener la separación entre dominio, aplicación y adaptadores, los puertos y los dobles de prueba; verificar los contratos mediante import-linter. |
 
