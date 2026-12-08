@@ -1,7 +1,0 @@
-== EVIDENCIA E12b · alumno=E013 · repo=matteoconcio/reservasalud · rama=docs/pruebas-de-fuego · commit=7f3301f · hora=2026-12-04T22:59:53Z
-== QUÉ DEMUESTRA: Gitleaks permite pasar el análisis de todos los archivos del repositorio al no encontrar secretos
-== ORDEN: pre-commit run gitleaks --all-files
-
-Detect hardcoded secrets.................................................Passed
-
-== CÓDIGO DE SALIDA: 0
