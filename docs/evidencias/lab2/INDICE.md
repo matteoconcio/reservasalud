@@ -25,3 +25,5 @@
 | E12a | G0: Gitleaks bloquea un secreto | [E12a_20261208T113208Z.txt](E12a_20261208T113208Z.txt) | `54685e2` | |
 | E12b | G0: import-linter bloquea un import prohibido | [E12b_20261208T114257Z.txt](E12b_20261208T114257Z.txt) | `54685e2` | |
 | E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261208T120427Z.txt](E14a_20261208T120427Z.txt) | `bd00d02` | https://github.com/matteoconcio/reservasalud/actions/runs/48054531764 |
+| E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261208T125703Z.txt](E14b_20261208T125703Z.txt) | `269e2a8` | https://github.com/matteoconcio/reservasalud/pull/23 |
+| E14c | G3: estado del PR sin aprobación | [E14c_20261208T125744Z.txt](E14c_20261208T125744Z.txt) | `269e2a8` | https://github.com/matteoconcio/reservasalud/pull/23 |
