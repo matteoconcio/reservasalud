@@ -2,11 +2,13 @@
 
 - **Estado:** aceptada
 - **Fecha:** 2026-12-04
-- **Decisores:** equipo de desarrollo
+- **Decisores:** E013
 
 ## Contexto
 
-La dependencia `python-multipart` estaba fijada en la versión `0.0.17` en `requirements.in` y `requirements.txt`.
+La dependencia `python-multipart` estaba fijada inicialmente en la versión `0.0.17` en `requirements.in` y `requirements.txt`.
+
+Dependabot abrió la PR #19 para actualizarla a la versión `0.0.31`. Esa actualización se fusionó antes de tomar la decisión documentada en esta ADR. Por tanto, la opción de actualizar la dependencia (opción 1) ya se había materializado, pero no resolvía la cuestión de fondo: la dependencia no se utilizaba en el código actual.
 
 Se incorporó inicialmente para permitir la subida de justificantes médicos, pero esa funcionalidad está aplazada y actualmente no se utiliza.
 
@@ -20,9 +22,9 @@ La decisión se apoya en las siguientes comprobaciones:
 
 ## Opciones consideradas
 
-1. **Actualizar python-multipart:** utilizar una versión corregida, manteniendo una dependencia que actualmente no aporta funcionalidad.
+1. **Actualizar python-multipart:** utilizar una versión corregida, manteniendo una dependencia que actualmente no aporta funcionalidad. Dependabot propuso esta alternativa mediante la PR #19, que se fusionó antes de tomar esta decisión.
 2. **Eliminar python-multipart:** retirar la dependencia mientras la funcionalidad de subida de justificantes médicos siga aplazada.
-3. **No hacer nada:** mantener la versión vulnerable y aceptar el bloqueo del control de seguridad G1.
+3. **No hacer nada:** mantener la dependencia y aceptar el bloqueo del control de seguridad G1.
 
 ## Decisión
 
