@@ -133,3 +133,25 @@ He leído la política de uso de IA de la asignatura.
 
 -   **Evidencia de ejecución:** `docs/evidencias/lab2/E8_revision-ia.md`
     (21 comentarios).
+
+## Entrada 7
+
+- **Herramienta:** ChatGPT (GPT-6).
+- **Prompt (literal, copiado tal cual):** «Aunque sean las credenciales de desarrollo de Docker Compose, el código de producción no debe llevar ninguna contraseña por defecto. Si falta la variable, tiene que fallar enseguida y con un mensaje claro».
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** sustitución de la lectura de `DATABASE_URL` en `src/citas_api/api/app.py`:
+
+  ```python
+  url = os.environ.get("DATABASE_URL")
+  if not url:
+      raise RuntimeError("Falta la variable de entorno DATABASE_URL")
+  ```
+
+- **Dónde lo usé (parte, archivo o pregunta):** J.1, cierre del plan de ACS para la versión 1.0.0; corrección de seguridad en `src/citas_api/api/app.py`, PR #25.
+
+- **Propósito (para qué lo necesitaba):** eliminar las credenciales PostgreSQL codificadas por defecto en la configuración de producción y exigir que la URL de conexión se proporcione mediante una variable de entorno.
+
+- **Qué hace (con mis palabras; línea a línea si es corto):**
+
+  La aplicación obtiene `DATABASE_URL` del entorno. Si la variable no está definida o está vacía, lanza un `RuntimeError` con un mensaje explícito. Así se evita iniciar la aplicación con unas credenciales por defecto incluidas en el código.
+
+- **Evidencia de ejecución:** PR #25, [corrección de credenciales por defecto](https://github.com/matteoconcio/reservasalud/pull/25). Los checks de G1 y G2 finalizaron correctamente.

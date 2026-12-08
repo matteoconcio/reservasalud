@@ -296,17 +296,17 @@ Los siguientes valores corresponden al diagnóstico realizado en la Parte C.
 
 | Métrica | Línea base (Lab 2) | Objetivo o referencia | v1.0.0 |
 |---|---:|---|---|
-| Lines of Code | 431 líneas | Métrica de tamaño, sin umbral de aceptación propio. | 409 líneas |
-| Maintainability Rating | A | Mantener la calificación A. | A |
-| Maintainability Issues | 10 | Evitar introducir nuevas incidencias de mantenibilidad. | 1 |
-| Technical Debt | 89 minutos (1 h 29 min) | Reducir la deuda técnica. | 5 minutos |
-| Technical Debt Ratio | 0,7 % | ≤ 5 % en código nuevo. | 0,0 % |
+| Lines of Code | 431 líneas | Métrica de tamaño, sin umbral de aceptación propio. | |
+| Maintainability Rating | A | Mantener la calificación A. | |
+| Maintainability Issues | 10 | Evitar introducir nuevas incidencias de mantenibilidad. | |
+| Technical Debt | 89 minutos (1 h 29 min) | Reducir la deuda técnica. | |
+| Technical Debt Ratio | 0,7 % | ≤ 5 % en código nuevo. | |
 | Security Issues (dashboard inicial C.1) | 0 | Contrastar con los resultados del análisis detallado de seguridad. | |
-| Vulnerabilidades detectadas (análisis detallado E4) | 7, incluida una vulnerabilidad Blocker por inyección SQL. | 0 vulnerabilidades altas o críticas abiertas fuera del plazo establecido en la sección 8. | 1 BLOCKER abierta: secreto de PostgreSQL en `src/citas_api/api/app.py`, línea 66 (`secrets:S6698`). |
-| Security Review Rating | A | Mantener la revisión de seguridad. | A |
-| Security Rating | — | Mejorar la calificación de seguridad. | E (5.0). |
-| Security Hotspots | Sin recuento visible en el dashboard. | Revisar los hotspots detectados. | 0 |
-| Duplications | Sin datos disponibles. | ≤ 3 % en código nuevo según Sonar way. | 0,0 % |
+| Vulnerabilidades detectadas (análisis detallado E4) | 7, incluida una vulnerabilidad Blocker por inyección SQL. | 0 vulnerabilidades altas o críticas abiertas fuera del plazo establecido en la sección 8. | |
+| Security Review Rating | A | Mantener la revisión de seguridad. | |
+| Security Rating | — | Mejorar la calificación de seguridad. | |
+| Security Hotspots | Sin recuento visible en el dashboard. | Revisar los hotspots detectados. | |
+| Duplications | Sin datos disponibles. | ≤ 3 % en código nuevo según Sonar way. | |
 | Complejidad ciclomática de `reservar` (implementación de la línea base) | 13 | ≤ 10 para métodos nuevos o refactorizados. | No comparable: método sustituido durante la refactorización. |
 | Complejidad ciclomática de `cancelar` (implementación de la línea base) | 5 | Mantener métodos comprensibles y verificables. | No comparable: caso de uso sustituido por `CancelarCita` durante la refactorización. |
 | Complejidad ciclomática máxima (V(G)) | — | ≤ 10 para métodos nuevos o refactorizados. | 8 (`validar_solicitud`; 9 funciones analizadas por Ruff). |
@@ -330,9 +330,9 @@ En el Lab 5 se ampliará esta sección con las métricas de servicio y los infor
 |---|---|---|---|---|
 | R-1 | Concentración histórica del conocimiento y de los cambios en una sola persona. | Alta | Alto | Mantener documentación técnica, revisiones cruzadas y distribución del conocimiento mediante Pull Requests. |
 | R-2 | Regresiones durante la evolución de las operaciones de reserva y cancelación. | Alta | Alto | Mantener pruebas de caracterización y unitarias, limitar la complejidad de los métodos nuevos o refactorizados a un máximo de 10 y refactorizar progresivamente cuando sea necesario. |
-| R-3 | Vulnerabilidades de seguridad en el código y en la gestión de secretos. | Alta | Alto | Resolver la vulnerabilidad BLOCKER identificada en `src/citas_api/api/app.py` (`secrets:S6698`), retirar el secreto del código y rotar la credencial afectada. Mantener Semgrep, Trivy, Gitleaks y la revisión de código; respetar los plazos de corrección de la sección 8. |
-| R-4 | Cambios que alteren accidentalmente el comportamiento de las reservas o cancelaciones. | Media | Alto | Ejecutar pruebas de caracterización, regresión y pruebas automatizadas antes de integrar los cambios. |
-| R-5 | Fallos en la interacción entre los adaptadores externos y los casos de uso. | Media | Medio | Mantener la separación entre dominio, aplicación y adaptadores; utilizar puertos, dobles de prueba y pruebas de integración. |
+| R-3 | Vulnerabilidades de seguridad en el código y en la gestión de secretos. | Alta | Alto | La retirada del secreto del código está propuesta en la PR #25; queda pendiente su integración y la rotación de la credencial afectada. Mantener Semgrep, Trivy, Gitleaks y la revisión de código; respetar los plazos de corrección de la sección 8. |
+| R-4 | Cambios que alteren accidentalmente el comportamiento de las reservas o cancelaciones. | Media | Alto | Mantener las pruebas de caracterización y las pruebas unitarias de `CancelarCita` (42 pruebas automatizadas recopiladas) y ejecutarlas antes de integrar los cambios. |
+| R-5 | Fallos en la interacción entre los adaptadores externos y los casos de uso. | Media | Medio | Mantener la separación entre dominio, aplicación y adaptadores, los puertos y los dobles de prueba; verificar los contratos mediante import-linter. |
 
 La concentración de cambios registrada en la Parte C constituye una referencia histórica para evaluar la distribución del conocimiento. El archivo `servicio_citas.py` fue eliminado durante la refactorización y sus responsabilidades se reorganizaron en los módulos actuales. Se mantendrá la documentación técnica y la revisión cruzada para reducir la dependencia del conocimiento individual.
 
