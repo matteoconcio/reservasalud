@@ -480,3 +480,15 @@ La prueba de fuego demuestra que las restricciones arquitectónicas deben compro
 Esto evidencia que una capa puede adquirir dependencias prohibidas indirectamente a través de otra capa. Por tanto, no basta con revisar las importaciones directas de cada módulo: es necesario analizar el grafo completo de dependencias. Al retirar las importaciones temporales, los tres contratos volvieron a cumplirse.
 
 ## Sesión 4 (Partes I y J)
+
+### I.4 · Comparación de Trivy y Dependabot
+
+Las dos herramientas contribuyen a la seguridad de las dependencias, pero actúan en momentos distintos y con objetivos complementarios.
+
+Dependabot detecta que existen versiones actualizadas y comunica el cambio mediante pull requests. Su ventaja es el aviso proactivo: permite conocer y tramitar una actualización sin esperar a que se ejecute el pipeline de un cambio del proyecto. En este laboratorio, la PR #19 actualizó `python-multipart` de la versión 0.0.17 a la 0.0.31 y se fusionó antes de tomar la decisión recogida en la ADR-0003.
+
+Trivy, en cambio, analiza las vulnerabilidades presentes en las dependencias de la imagen durante la ejecución del pipeline. Su ventaja es que comprueba el estado de seguridad del artefacto asociado al cambio que se está validando y puede bloquearlo mediante el gate G1.
+
+La evidencia E13a muestra el gate G1 en rojo: Trivy detectó cuatro vulnerabilidades HIGH en `python-multipart` 0.0.17, incluida CVE-2024-53981, y el job terminó con código 1. La evidencia E13b muestra G1 y G2 en verde, con código 0. Este resultado coincide temporalmente con la actualización de Dependabot de la PR #19 y con la eliminación posterior de la dependencia. Por ello, no debe atribuirse el cambio a verde a una única de esas acciones sin aislarlas experimentalmente.
+
+La conclusión es que Dependabot facilita conocer y aplicar actualizaciones, mientras que Trivy verifica las vulnerabilidades presentes en el artefacto durante CI. No se sustituyen: uno ayuda a mantener las dependencias actualizadas y el otro comprueba que el cambio que se pretende integrar cumple la política de seguridad.

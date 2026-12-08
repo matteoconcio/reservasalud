@@ -23,7 +23,7 @@
 | E12a | G0: Gitleaks bloquea un secreto | [E12a_20261208T113208Z.txt](E12a_20261208T113208Z.txt) | `54685e2` | https://github.com/matteoconcio/reservasalud/pull/24 |
 | E12b | G0: import-linter bloquea un import prohibido | [E12b_20261208T114257Z.txt](E12b_20261208T114257Z.txt) | `54685e2` | https://github.com/matteoconcio/reservasalud/pull/24 |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261204T213456Z.txt](E13a_20261204T213456Z.txt) | `a40738a` | https://github.com/matteoconcio/reservasalud/actions/runs/47429486762 |
-| E13b | G1 y G2 en verde tras eliminar python-multipart | [E13b_20261204T221533Z.txt](E13b_20261204T221533Z.txt) | `86e63dd` | https://github.com/matteoconcio/reservasalud/actions/runs/47435996489 |
+| E13b | G1 y G2 en verde; coincide con la actualización de Dependabot y la eliminación posterior | [E13b_20261204T221533Z.txt](E13b_20261204T221533Z.txt) | `86e63dd` | https://github.com/matteoconcio/reservasalud/actions/runs/47435996489 |
 | E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261208T120427Z.txt](E14a_20261208T120427Z.txt) | `bd00d02` | https://github.com/matteoconcio/reservasalud/actions/runs/48054531764 |
 | E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261208T125703Z.txt](E14b_20261208T125703Z.txt) | `269e2a8` | https://github.com/matteoconcio/reservasalud/pull/23 |
 | E14c | G3: estado del PR sin aprobación | [E14c_20261208T125744Z.txt](E14c_20261208T125744Z.txt) | `269e2a8` | https://github.com/matteoconcio/reservasalud/pull/23 |
