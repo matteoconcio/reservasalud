@@ -327,6 +327,14 @@ Evidencia: `docs/evidencias/lab2/E14a_20261208T120427Z.txt`. Commit probado: `bd
 
 ## Sesión 2 (Partes D a F)
 
+### E.2 · Incidencia identificada: solapamiento de citas de cardiología
+
+Se ha identificado que la API permite reservar dos citas de cardiología para el mismo profesional a las 10:00 y a las 10:15. Como la duración de una cita de cardiología es de 45 minutos, ambos intervalos se solapan.
+
+La prueba de caracterización `test_cardiologia_10_00_y_10_15`, en `tests/caracterizacion/test_reservar.py`, reproduce el comportamiento: las dos reservas se aceptan y se asignan a la misma profesional.
+
+La incidencia se ha registrado en GitHub como [Issue #9](https://github.com/matteoconcio/reservasalud/issues/9). La corrección queda pendiente para una tarea posterior; no se modifica la implementación durante este laboratorio.
+
 ### E.3 · Particiones de equivalencia y valores límite
 
 **1. Clases de equivalencia**
