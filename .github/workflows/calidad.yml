@@ -24,6 +24,8 @@ jobs:
     name: G1 · Build, estilo, arquitectura y pruebas
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      DATABASE_URL: postgresql+psycopg://reservasalud:reservasalud@localhost:15432/reservasalud
     services:
       postgres:
         image: postgres:17.12-alpine
