@@ -1,0 +1,9 @@
+== EVIDENCIA E14b · alumno=E013 · repo=matteoconcio/reservasalud · rama=test/fuego-g3 · commit=269e2a8 · hora=2026-12-08T12:57:03Z
+== QUÉ DEMUESTRA: G3: la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge --squash
+
+X Pull request matteoconcio/reservasalud#23 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+
+== CÓDIGO DE SALIDA: 1
