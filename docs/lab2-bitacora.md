@@ -312,9 +312,28 @@ La deuda técnica mide principalmente el esfuerzo estimado para corregir problem
 
 **5. Otro hallazgo de seguridad**
 
-SonarQube también ha detectado que las credenciales de PostgreSQL (`reservasalud:reservasalud`) están escritas directamente en la URL de conexión por defecto, en la línea 33 de `servicio_citas.py`. Este problema queda pendiente de revisión junto con la configuración y gestión de secretos del proyecto.
+SonarQube también detectó en la línea base que las credenciales de PostgreSQL (`reservasalud:reservasalud`) estaban escritas directamente en la URL de conexión por defecto, en `servicio_citas.py`. Este hallazgo se resolvió posteriormente: se retiraron los valores literales de la configuración, se rotó la contraseña del rol PostgreSQL en el entorno local y se verificó la autenticación con la nueva credencial. La resolución y su validación final se documentan en el cierre de seguridad de este laboratorio y en la evidencia E15.
+
+### E14a · Dos defensas frente a la inyección SQL
+
+La evidencia E14a documenta una prueba de fuego en G1 sobre la construcción de consultas SQL mediante cadenas. El mismo problema queda detectado por dos controles independientes:
+
+- **Análisis estático (Semgrep):** la regla `semgrep.sql-construida-con-cadenas` detecta el patrón de SQL construido mediante cadenas y hace fallar el check SAST.
+- **Prueba dinámica (pytest):** `test_historial_no_es_vulnerable_a_inyeccion_sql` envía un identificador manipulado (`x' OR '1'='1`) al endpoint del historial. La prueba esperaba una lista vacía, pero recibió una cita, por lo que falla y evidencia el comportamiento vulnerable.
+
+En esa ejecución, 41 pruebas pasaron y esta prueba de seguridad falló. Trivy terminó correctamente y SonarQube se omitió al fallar G1. Por tanto, Semgrep y la prueba dinámica detectaron el mismo problema desde perspectivas diferentes: análisis estático del código y comprobación del comportamiento observable.
+
+Evidencia: `docs/evidencias/lab2/E14a_20261208T120427Z.txt`. Commit probado: `bd00d02`; ejecución de GitHub Actions: `48054531764`.
 
 ## Sesión 2 (Partes D a F)
+
+### E.2 · Incidencia identificada: solapamiento de citas de cardiología
+
+Se ha identificado que la API permite reservar dos citas de cardiología para el mismo profesional a las 10:00 y a las 10:15. Como la duración de una cita de cardiología es de 45 minutos, ambos intervalos se solapan.
+
+La prueba de caracterización `test_cardiologia_10_00_y_10_15`, en `tests/caracterizacion/test_reservar.py`, reproduce el comportamiento: las dos reservas se aceptan y se asignan a la misma profesional.
+
+La incidencia se ha registrado en GitHub como [Issue #9](https://github.com/matteoconcio/reservasalud/issues/9). La corrección queda pendiente para una tarea posterior; no se modifica la implementación durante este laboratorio.
 
 ### E.3 · Particiones de equivalencia y valores límite
 
@@ -473,3 +492,34 @@ Trivy, en cambio, analiza las vulnerabilidades presentes en las dependencias de 
 La evidencia E13a muestra el gate G1 en rojo: Trivy detectó cuatro vulnerabilidades HIGH en `python-multipart` 0.0.17, incluida CVE-2024-53981, y el job terminó con código 1. La evidencia E13b muestra G1 y G2 en verde, con código 0. Este resultado coincide temporalmente con la actualización de Dependabot de la PR #19 y con la eliminación posterior de la dependencia. Por ello, no debe atribuirse el cambio a verde a una única de esas acciones sin aislarlas experimentalmente.
 
 La conclusión es que Dependabot facilita conocer y aplicar actualizaciones, mientras que Trivy verifica las vulnerabilidades presentes en el artefacto durante CI. No se sustituyen: uno ayuda a mantener las dependencias actualizadas y el otro comprueba que el cambio que se pretende integrar cumple la política de seguridad.
+
+## Cierre del Lab 2 · Seguridad y validación final
+
+### Gestión de credenciales PostgreSQL
+
+La revisión de seguridad identificó credenciales PostgreSQL escritas directamente en la configuración. Para resolverlo, se rotó la contraseña del rol `reservasalud` en el entorno local y se comprobó que la aplicación podía autenticarse con la nueva credencial.
+
+La configuración local se trasladó a `.env`, que permanece excluido del repositorio. En `compose.yaml`, las variables `POSTGRES_PASSWORD` y `DATABASE_URL` pasan a ser obligatorias mediante interpolación con validación, evitando valores predeterminados con credenciales literales. Se recreó la API y se comprobó que la documentación de OpenAPI respondía correctamente en `/docs`.
+
+También se eliminó el fallback con la contraseña antigua del fixture de caracterización. El job de pruebas de CI define su propia `DATABASE_URL` para el servicio PostgreSQL efímero de GitHub Actions; no utiliza la credencial local.
+
+### Validación local
+
+Después de los cambios se ejecutó la suite completa: **42 pruebas superadas** (31 de caracterización y 11 unitarias). Los **10 hooks de pre-commit** finalizaron correctamente. También se comprobó la configuración de Compose y se verificó que el archivo `.env` no se incorporaba al repositorio.
+
+### Validación final de integración continua · E15
+
+La evidencia E15 registra la ejecución del workflow `Calidad` de GitHub Actions:
+
+- Ejecución: [48136171520](https://github.com/matteoconcio/reservasalud/actions/runs/48136171520).
+- Evento: `pull_request`.
+- Rama: `docs/plan-acs-cierre-lab2`.
+- Commit validado: `5efe354c79de4688eb5f5d99f91b8dc1d99888a9`.
+- Resultado global: `success`.
+- G1 · Build, estilo, arquitectura y pruebas: `success`.
+- G1 · SAST (Semgrep): `success`.
+- G1 · SCA (Trivy): `success`.
+- G2 · SonarQube Cloud (Sonar way): `success`.
+
+Los cuatro jobs finalizaron correctamente. Con esta ejecución queda validado en CI el commit que incorpora el endurecimiento de la configuración de credenciales y de las pruebas. La rotación de la contraseña local se verificó por separado. La evidencia completa se conserva en `docs/evidencias/lab2/E15_20261208T203729Z.txt` y está enlazada desde `docs/evidencias/lab2/INDICE.md`.
+\n

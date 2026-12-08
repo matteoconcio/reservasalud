@@ -40,3 +40,23 @@ docs/quality/PLAN-ACS.md plan de aseguramiento de la calidad (se construye en lo
 docs/adr/                registros de decisiones de arquitectura
 plantillas/              archivos de configuración que se activan durante el laboratorio
 ```
+
+## Validación y documentación del Lab 2
+
+Desde la raíz del repositorio y con el entorno virtual activado, ejecuta:
+
+```bash
+bash scripts/verificar_lab2.sh
+```
+
+El verificador comprueba la documentación, las pruebas, la arquitectura,
+los controles de calidad, la declaración de uso de IA y las evidencias.
+El resultado esperado es `32 OK · 0 FALTA`.
+
+Documentación del laboratorio:
+
+- [Índice de evidencias E0–E15](docs/evidencias/lab2/INDICE.md)
+- [Bitácora del Lab 2](docs/lab2-bitacora.md)
+- [Declaración de uso de IA](docs/lab2-ia.md)
+- [Plan de aseguramiento de calidad](docs/quality/PLAN-ACS.md)
+- [Decisiones de arquitectura (ADR)](docs/adr/)

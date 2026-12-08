@@ -12,9 +12,6 @@ import httpx2 as httpx
 import pytest
 from sqlalchemy import create_engine, text
 
-os.environ.setdefault(
-    "DATABASE_URL", "postgresql+psycopg://reservasalud:reservasalud@localhost:15432/reservasalud"
-)
 os.environ.setdefault("SMTP_HOST", "localhost")
 os.environ.setdefault("SMTP_PORT", "11025")
 MAILPIT_API = os.environ.get("MAILPIT_API", "http://localhost:18025/api/v1")

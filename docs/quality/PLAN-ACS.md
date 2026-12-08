@@ -51,8 +51,7 @@ Las características prioritarias, basadas en ISO/IEC 25010:2023, son:
 
 - **Seguridad:** proteger la confidencialidad de los datos personales y de salud.
 - **Fiabilidad:** garantizar que las operaciones de reserva y cancelación se comporten correctamente.
-- **Mantenibilidad:** facilitar la comprensión, modificación y evolución del código.
-- **Capacidad para ser probado:** permitir comprobar el comportamiento mediante pruebas automatizadas.
+- **Mantenibilidad:** facilitar la comprensión, modificación y evolución del código, incluida la capacidad para ser probado mediante pruebas automatizadas.
 - **Interacción:** ofrecer respuestas y notificaciones coherentes con las operaciones realizadas.
 
 ### 1.4 Requisitos de calidad (RC-n)
@@ -60,15 +59,15 @@ Las características prioritarias, basadas en ISO/IEC 25010:2023, son:
 | ID | Característica y subcaracterística | Requisito medible | Cómo se mide y evidencia |
 |---|---|---|---|
 | RC-1 | Seguridad · Confidencialidad | 0 vulnerabilidades altas o críticas abiertas fuera del plazo establecido en la sección 8. | Semgrep y Trivy en G1; SonarQube Cloud en G2. |
-| RC-2 | Mantenibilidad · Modularidad | 0 contratos de arquitectura rotos en la rama `main`. | import-linter. La comprobación de contratos se incorporará y medirá desde la Parte H. |
-| RC-3 | Mantenibilidad · Capacidad para ser probado | Los 5 caminos independientes del método `cancelar` deberán disponer de pruebas unitarias que no dependan del reloj real del sistema. | pytest, utilizando un reloj controlado o inyectado. Se comprobará que los 5 caminos pueden ejecutarse con valores temporales controlados. |
+| RC-2 | Mantenibilidad · Modularidad | 0 contratos de arquitectura rotos en la rama `main`. | import-linter, ejecutado localmente mediante pre-commit y en el check obligatorio de G1. |
+| RC-3 | Mantenibilidad · Capacidad para ser probado | Cubrir los 5/5 caminos independientes de cancelación mediante pruebas unitarias reproducibles, sin depender de una base de datos, red ni reloj real. La línea base era de 2/5 caminos probables sin controlar el reloj. | Pruebas unitarias de `CancelarCita`, utilizando dobles de repositorio, notificador y reloj. Resultado: 5/5 caminos cubiertos mediante `RelojFijo`. |
 | RC-4 | Fiabilidad · Disponibilidad | La operación «Reservar cita» deberá alcanzar una disponibilidad mínima del 99,5 % mensual, considerando las solicitudes válidas y excluyendo los errores atribuibles al cliente. | Pendiente: Lab 5. Se medirá mediante un SLI de disponibilidad y se verificará el SLO con métricas de servicio. |
 | RC-5 | Mantenibilidad · Analizabilidad | La complejidad ciclomática de cada método nuevo o refactorizado no deberá superar 10. | Por ahora, se comprobará manualmente en cada Pull Request mediante la orden de Ruff utilizada en la C.2, seleccionando la regla C901: `ruff check --select C901`. |
-| RC-6 | Mantenibilidad · Deuda técnica | El ratio de deuda técnica del código nuevo debe ser igual o inferior al 5 %. | SonarQube Cloud, análisis del código nuevo en G2. |
+| RC-6 | Mantenibilidad · Modificabilidad | El ratio de deuda técnica del código nuevo debe ser igual o inferior al 5 %, como indicador cuantitativo de mantenibilidad. | SonarQube Cloud, análisis del código nuevo en G2. |
 
 Justificación de los umbrales y relación con la línea base:
 
-Los requisitos RC-1 y RC-2 establecen controles de seguridad y modularidad. RC-3 protege la capacidad de probar los distintos caminos de ejecución de `cancelar`, evitando dependencias del reloj real. RC-4 establece un objetivo de disponibilidad para la operación de reserva, cuya medición se desarrollará en el Lab 5. RC-5 limita la complejidad ciclomática de los métodos nuevos o refactorizados, mientras que RC-6 controla la deuda técnica del código nuevo.
+Los requisitos RC-1 y RC-2 establecen controles de seguridad y modularidad. RC-3 parte de una línea base de 2 de los 5 caminos independientes de cancelación que podían probarse sin controlar el reloj. Tras introducir la inyección del reloj y utilizar dobles de las dependencias, se cubren los 5 caminos mediante pruebas unitarias deterministas y reproducibles. RC-4 establece un objetivo de disponibilidad para la operación de reserva, cuya medición se desarrollará en el Lab 5. RC-5 limita la complejidad ciclomática de los métodos nuevos o refactorizados. RC-6 utiliza el ratio de deuda técnica del código nuevo como indicador cuantitativo relacionado con su modificabilidad.
 
 Los requisitos se apoyan en la línea base obtenida en la Parte C y se revisarán cuando se disponga de nuevas mediciones y evidencias.
 
@@ -91,11 +90,15 @@ El tratamiento de datos relativos a la salud requiere especial protección confo
 
 ### 2.2 CRA / NIS2
 
-Se tendrá en cuenta el Reglamento de Ciberresiliencia (CRA), evaluando su aplicabilidad según la naturaleza del producto, su distribución y las responsabilidades del fabricante.
+Se tendrán en cuenta el Reglamento de Ciberresiliencia (CRA) y la Directiva NIS2 como marcos normativos de referencia en materia de ciberseguridad.
 
-También se considerará la Directiva NIS2, cuya aplicación depende del sector, el tipo de entidad y los criterios establecidos en la normativa nacional de transposición.
+La posible aplicación del CRA deberá evaluarse atendiendo a la naturaleza del producto, sus características, su distribución y las responsabilidades de la organización que lo comercialice o ponga en el mercado.
 
-En el contexto de ReservaSalud, estos marcos se consideran referencias para orientar la gestión de vulnerabilidades, la seguridad durante el desarrollo, la actualización de dependencias y la respuesta ante incidentes. Su aplicabilidad jurídica concreta no se da por supuesta y deberá verificarse según las características del servicio y de la organización responsable.
+La posible aplicación de NIS2 deberá evaluarse según el sector de actividad, el tipo de entidad, sus dimensiones y los criterios establecidos en la normativa nacional de transposición.
+
+En ReservaSalud, estos marcos sirven como referencias para orientar la gestión de vulnerabilidades, la seguridad durante el desarrollo, la actualización de dependencias y la respuesta ante incidentes. Su inclusión en este plan no implica que se haya determinado que el producto o la organización estén sujetos jurídicamente a estas normas.
+
+La aplicabilidad concreta deberá verificarse cuando se conozcan las características de distribución del servicio y la naturaleza de la organización responsable.
 
 ### 2.3 AI Act
 
@@ -197,9 +200,9 @@ Las pruebas cubrirán, como mínimo, las operaciones principales de reserva, can
 
 Las reglas que dependen de la fecha y hora actuales deberán poder probarse sin depender del reloj real del sistema.
 
-En particular, los cinco caminos independientes del método `cancelar` deberán poder ejecutarse mediante valores temporales controlados o un reloj inyectado.
+El caso de uso `CancelarCita` se comprobará mediante pruebas unitarias que cubran los escenarios relevantes: cancelación permitida con más de 24 horas de antelación, cancelación exactamente en el límite de 24 horas, cancelación no permitida por proximidad de la cita, cita inexistente, cita pasada y cita ya cancelada.
 
-Durante la refactorización se utilizarán dobles de prueba para sustituir dependencias externas como PostgreSQL, SMTP y el reloj del sistema, permitiendo ejecutar pruebas unitarias aisladas.
+Se utilizarán dobles de prueba para sustituir dependencias externas como PostgreSQL, SMTP y el reloj del sistema, permitiendo ejecutar pruebas unitarias aisladas y reproducibles.
 
 ### 6.4 Pruebas adicionales
 
@@ -218,19 +221,19 @@ La estrategia detallada, los umbrales de cobertura y las pruebas adicionales se 
 
 Un Quality Gate es un punto de control que establece un criterio, un umbral, una acción, un responsable y una evidencia.
 
-Durante el Lab 2 se implantan los gates G0–G3. Los gates G4–G6 quedan planificados para los laboratorios posteriores. Las comprobaciones de arquitectura mediante import-linter se incorporarán una vez definidos los contratos en la Parte H.
+Durante el Lab 2 se implantaron los gates G0–G3. Los controles de arquitectura mediante import-linter están configurados tanto en pre-commit como en el workflow de G1. Los gates G4–G6 quedan planificados para los laboratorios posteriores.
 
 | Gate | Criterio | Umbral | Acción | Responsable | Evidencia |
 |---|---|---|---|---|---|
-| G0 · Antes del commit | Estilo y detección de secretos. | Sin errores de Ruff ni secretos detectados. | Hard: bloquear el commit si falla una comprobación. | Autor del cambio. | Ejecución de pre-commit con Ruff y Gitleaks. La comprobación de contratos con import-linter se incorporará cuando estén definidos en la Parte H. |
-| G1 · Pull Request | Build, pruebas, análisis estático de seguridad y análisis de dependencias. | Build y pruebas correctos; sin hallazgos bloqueantes según la política de seguridad del proyecto. | Hard: bloquear la integración si falla un job obligatorio. | Autor y revisor. | GitHub Actions con Ruff, pytest, Semgrep y Trivy. La comprobación de contratos de arquitectura se incorporará tras la Parte H. |
-| G2 · Calidad del código | Calidad del código nuevo mediante Clean as You Code. | Sin issues nuevos; todos los Security Hotspots nuevos revisados; cobertura del código nuevo ≥ 80 % y duplicación ≤ 3 %. | Hard: no integrar si no se supera el Quality Gate. | Autor y responsable de calidad. | Análisis de SonarQube Cloud con el quality gate Sonar way. |
-| G3 · Revisión de código | Aprobación de un propietario del código. | Al menos una aprobación válida de un Code Owner distinto del autor. | Hard: impedir la integración sin aprobación. | Revisor asignado y propietario del código. | Archivo CODEOWNERS y ruleset de GitHub con aprobación obligatoria. |
+| G0 · Antes del commit · Implantado | Estilo, formato, integridad de archivos, detección de secretos y contratos de arquitectura. | Ruff check y format, controles de pre-commit, Gitleaks e import-linter sin errores. | Hard: bloquear el commit si falla un hook. | Autor del cambio. | `.pre-commit-config.yaml`; E12a (Gitleaks) y E12b (import-linter), integradas en el repositorio mediante PR #24. |
+| G1 · Pull Request · Implantado | Build, estilo, arquitectura, pruebas, SAST y análisis de dependencias. | Build, Ruff, import-linter y pytest correctos; Semgrep sin hallazgos (`--error`); Trivy sin vulnerabilidades HIGH o CRITICAL con corrección disponible (`ignore-unfixed: true`). | Hard: bloquear la integración si falla cualquiera de los checks obligatorios. | Autor y revisor. | Checks `G1 · Build, estilo, arquitectura y pruebas`, `G1 · SAST (Semgrep)` y `G1 · SCA (Trivy)`; E13a, E13b y E14a, integradas en el repositorio mediante PR #24. |
+| G2 · Calidad del código · Implantado | Calidad del código nuevo mediante Clean as You Code. | Quality Gate Sonar way: sin issues nuevos; Security Hotspots nuevos revisados; cobertura del código nuevo ≥ 80 % y duplicación ≤ 3 %. | Hard: no integrar si no se supera el Quality Gate. | Autor y responsable de calidad. | Check `G2 · SonarQube Cloud (Sonar way)`, configurado para esperar el veredicto del Quality Gate hasta 300 segundos. |
+| G3 · Revisión de código · Implantado | Aprobación de un propietario del código. | Al menos una aprobación válida de un Code Owner distinto del autor. | Hard: impedir la integración sin aprobación. | Revisor asignado y propietario del código. | `.github/CODEOWNERS` y ruleset de GitHub con aprobación obligatoria; E14b y E14c (PR #23). |
 | G4 · Planificado (Lab 4) | Control de despliegue y gestión de cambios. | Se definirán los criterios de aceptación y verificación del despliegue en el Lab 4. | Pendiente de definición en el Lab 4. | Equipo de desarrollo y responsable de despliegue. | Evidencias del proceso de despliegue. |
 | G5 · Planificado (Lab 3) | Verificación de la calidad de las pruebas. | Se definirán los umbrales de pruebas y cobertura en el Lab 3. | Pendiente de definición en el Lab 3. | Autor del cambio y responsable de pruebas. | Resultados de pruebas y métricas de calidad. |
 | G6 · Planificado (Lab 5) | Objetivos de nivel de servicio y fiabilidad. | Se definirán los SLI y SLO en el Lab 5. | Pendiente de definición en el Lab 5. | Equipo de desarrollo y responsable de calidad. | Métricas de servicio e informes de observabilidad. |
 
-Los gates G0–G3 se desarrollarán y verificarán durante el Lab 2. Los umbrales y acciones de G4–G6 son provisionales y deberán concretarse en sus respectivos laboratorios antes de considerarse implantados.
+Los gates G0–G3 quedaron implantados durante el Lab 2 y sus controles están configurados en el repositorio. Las evidencias de las pruebas de fuego E12a, E12b y E14a están integradas en el repositorio mediante PR #24. Los umbrales y acciones de G4–G6 siguen siendo provisionales y deberán concretarse en sus respectivos laboratorios antes de considerarse implantados.
 
 
 ## 8. Seguridad y cadena de suministro · Lab 2 y Lab 4
@@ -300,12 +303,15 @@ Los siguientes valores corresponden al diagnóstico realizado en la Parte C.
 | Security Issues (dashboard inicial C.1) | 0 | Contrastar con los resultados del análisis detallado de seguridad. | |
 | Vulnerabilidades detectadas (análisis detallado E4) | 7, incluida una vulnerabilidad Blocker por inyección SQL. | 0 vulnerabilidades altas o críticas abiertas fuera del plazo establecido en la sección 8. | |
 | Security Review Rating | A | Mantener la revisión de seguridad. | |
+| Security Rating | — | Mejorar la calificación de seguridad. | |
 | Security Hotspots | Sin recuento visible en el dashboard. | Revisar los hotspots detectados. | |
 | Duplications | Sin datos disponibles. | ≤ 3 % en código nuevo según Sonar way. | |
-| Complejidad ciclomática de `reservar` | 13 | ≤ 10 para métodos nuevos o refactorizados | |
-| Complejidad ciclomática de `cancelar` | 5 | Mantener métodos comprensibles y verificables. | |
-| Hotspot de mantenimiento (complejidad × cambios) | `servicio_citas.py`: indicador 240. | Reducir su complejidad y frecuencia de cambios mediante refactorización. | |
-| Concentración de cambios | Marta Ruiz: 80 %; Óscar Lema: 20 %. | Reducir la dependencia del conocimiento de una sola persona. | |
+| Complejidad ciclomática de `reservar` (implementación de la línea base) | 13 | ≤ 10 para métodos nuevos o refactorizados. | No comparable: método sustituido durante la refactorización. |
+| Complejidad ciclomática de `cancelar` (implementación de la línea base) | 5 | Mantener métodos comprensibles y verificables. | No comparable: caso de uso sustituido por `CancelarCita` durante la refactorización. |
+| Complejidad ciclomática máxima (V(G)) | — | ≤ 10 para métodos nuevos o refactorizados. | 8 (`validar_solicitud`; 9 funciones analizadas por Ruff). |
+| Pruebas automatizadas recopiladas | — | Mantener las pruebas de caracterización y unitarias. | 42 (31 de caracterización y 11 unitarias; `pytest --collect-only -q`). |
+| Hotspot de mantenimiento (complejidad × cambios) | `servicio_citas.py`: indicador 240. | Reducir su complejidad y frecuencia de cambios mediante refactorización. | Archivo eliminado en la refactorización. |
+| Concentración de cambios | Marta Ruiz: 80 %; Óscar Lema: 20 %. | Reducir la dependencia del conocimiento de una sola persona. | No recalculado para la versión actual. |
 
 El dashboard inicial de SonarQube consultado en la Parte C.1 mostraba 0 Security Issues. Sin embargo, el análisis detallado posterior de la Parte E4 identificó 7 vulnerabilidades, incluida una vulnerabilidad Blocker por inyección SQL en la operación de historial. Se conservan ambos resultados porque corresponden a evidencias de análisis diferentes; el valor inicial no debe interpretarse como ausencia de vulnerabilidades en el diagnóstico completo.
 
@@ -315,19 +321,23 @@ La calificación de mantenibilidad A y el ratio de deuda técnica del 0,7 % no r
 
 Los resultados de las herramientas de análisis, las pruebas y las revisiones se conservarán como evidencias en el repositorio.
 
+El análisis de SonarQube Cloud ejecutado sobre `main` después de integrar la PR #25 superó el Quality Gate Sonar way (ejecución de GitHub Actions `48117369543`, del 8 de diciembre de 2026). En la regla `secrets:S6698`, las tres incidencias revisadas en `compose.yaml`, `src/citas_api/api/app.py` y `src/citas_api/servicio_citas.py` figuran como `Fixed` en SonarCloud.
+
+La credencial PostgreSQL se rotó en el entorno local mediante actualización de la contraseña del rol y se verificó una conexión autenticada con la nueva credencial. Se actualizó `.env` (excluido de Git) y `compose.yaml` pasó a exigir `POSTGRES_PASSWORD` y `DATABASE_URL` mediante variables de entorno, sin valores literales. La API se recreó y respondió correctamente en `/docs`. La suite local pasó con 42 pruebas y los 10 hooks de pre-commit finalizaron correctamente. La validación posterior en CI quedó registrada en E15: el workflow `Calidad` (ejecución [48136171520](https://github.com/matteoconcio/reservasalud/actions/runs/48136171520)) finalizó con resultado `success` en el commit `5efe354`, con los cuatro jobs de G1 y G2 superados.
+
 En el Lab 5 se ampliará esta sección con las métricas de servicio y los informes de observabilidad.
 
 ## 13. Riesgos · Lab 2
 
 | ID | Riesgo | Probabilidad | Impacto | Mitigación |
 |---|---|---|---|---|
-| R-1 | Concentración del conocimiento de `servicio_citas.py` en una sola persona. | Alta | Alto | Documentar el funcionamiento, realizar revisiones cruzadas y distribuir el conocimiento mediante cambios revisados. |
-| R-2 | Complejidad elevada del método `reservar` y dificultad para modificarlo sin introducir errores. | Alta | Alto | Mantener pruebas de caracterización, limitar la complejidad de los métodos nuevos o refactorizados a un máximo de 10 y refactorizar progresivamente. |
-| R-3 | Vulnerabilidades de seguridad en el tratamiento de datos y consultas SQL. | Alta | Alto | Verificar el estado de las 7 vulnerabilidades identificadas por SonarQube y priorizar su corrección según severidad, dando especial atención a la inyección SQL clasificada como Blocker. Aplicar Semgrep, Trivy, Gitleaks y revisión de código; respetar los plazos de corrección de la sección 8. |
-| R-4 | Cambios que alteren accidentalmente el comportamiento de las reservas o cancelaciones. | Media | Alto | Ejecutar pruebas de caracterización, regresión y pruebas automatizadas antes de integrar los cambios. |
-| R-5 | Dependencia directa de PostgreSQL, SMTP y del reloj del sistema, que dificulta las pruebas aisladas. | Media | Medio | Introducir progresivamente inyección de dependencias, puertos y adaptadores, y utilizar dobles de prueba. |
+| R-1 | Concentración histórica del conocimiento y de los cambios en una sola persona. | Alta | Alto | Mantener documentación técnica, revisiones cruzadas y distribución del conocimiento mediante Pull Requests. |
+| R-2 | Regresiones durante la evolución de las operaciones de reserva y cancelación. | Alta | Alto | Mantener pruebas de caracterización y unitarias, limitar la complejidad de los métodos nuevos o refactorizados a un máximo de 10 y refactorizar progresivamente cuando sea necesario. |
+| R-3 | Vulnerabilidades de seguridad en el código y en la gestión de secretos. | Alta | Alto | La retirada del secreto del código se integró mediante la PR #25 y las tres incidencias `secrets:S6698` revisadas en SonarCloud figuran como `Fixed` en `main`. La contraseña PostgreSQL se rotó y verificó en el entorno local; `.env` permanece excluido de Git y `compose.yaml` exige las credenciales mediante variables de entorno. Se eliminaron las credenciales predeterminadas del fixture y se configuró `DATABASE_URL` en el job de pruebas de CI. La suite local pasó (42 pruebas) y los 10 hooks de pre-commit finalizaron correctamente. El workflow de CI quedó validado en E15 (ejecución `48136171520`): los cuatro jobs de G1 y G2 finalizaron correctamente en el commit `5efe354`. Mantener Semgrep, Trivy, Gitleaks y la revisión de código; respetar los plazos de corrección de la sección 8. |
+| R-4 | Cambios que alteren accidentalmente el comportamiento de las reservas o cancelaciones. | Media | Alto | Mantener las pruebas de caracterización y las pruebas unitarias de `CancelarCita` (42 pruebas automatizadas recopiladas) y ejecutarlas antes de integrar los cambios. |
+| R-5 | Fallos en la interacción entre los adaptadores externos y los casos de uso. | Media | Medio | Mantener la separación entre dominio, aplicación y adaptadores, los puertos y los dobles de prueba; verificar los contratos mediante import-linter. |
 
-La concentración de cambios en `servicio_citas.py` representa un riesgo de continuidad del mantenimiento. Marta Ruiz realizó el 80 % de los cambios registrados y Óscar Lema el 20 %. Si la persona que conoce el servicio y está próxima a marcharse fuera Marta, la pérdida de conocimiento sería especialmente relevante. Por tanto, se priorizará la documentación y la distribución del conocimiento del servicio.
+La concentración de cambios registrada en la Parte C constituye una referencia histórica para evaluar la distribución del conocimiento. El archivo `servicio_citas.py` fue eliminado durante la refactorización y sus responsabilidades se reorganizaron en los módulos actuales. Se mantendrá la documentación técnica y la revisión cruzada para reducir la dependencia del conocimiento individual.
 
 ## 14. Mejora continua y revisión · Lab 2
 
