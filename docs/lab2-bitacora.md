@@ -461,3 +461,4 @@ La prueba de fuego demuestra que las restricciones arquitectónicas deben compro
 Esto evidencia que una capa puede adquirir dependencias prohibidas indirectamente a través de otra capa. Por tanto, no basta con revisar las importaciones directas de cada módulo: es necesario analizar el grafo completo de dependencias. Al retirar las importaciones temporales, los tres contratos volvieron a cumplirse.
 
 ## Sesión 4 (Partes I y J)
+<!-- Prueba de fuego de G3 (I.6): este PR no se fusiona. -->
