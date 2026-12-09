@@ -1,4 +1,4 @@
-== EVIDENCIA E15 · alumno=E013 · repo=matteoconcio/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=5efe354 · hora=2026-12-08T20:37:29Z
+== EVIDENCIA E14d · alumno=E013 · repo=matteoconcio/reservasalud · rama=docs/plan-acs-cierre-lab2 · commit=5efe354 · hora=2026-12-08T20:37:29Z
 == QUÉ DEMUESTRA: Validación final de CI tras la rotación de credenciales: G1 y G2 superados en el commit 5efe354
 == ORDEN: gh run view 48136171520 --json databaseId,workflowName,event,headBranch,headSha,status,conclusion,createdAt,updatedAt,jobs,url
 
