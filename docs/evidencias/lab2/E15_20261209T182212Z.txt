@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E013 · repo=matteoconcio/reservasalud · rama=main · commit=61fe51d · hora=2026-12-09T18:22:12Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/matteoconcio/reservasalud/releases/assets/856649660","contentType":"application/x-gtar","createdAt":"2026-12-09T18:21:43Z","digest":"sha256:9a13de2064bd08c9dd6626ecfe3e9c277b9700d3bd14a131503a113bc82de304","downloadCount":0,"id":"RA_kwDOWCious4zD2-8","label":"","name":"evidencias-lab2-E013.tar.gz","size":14774,"state":"uploaded","updatedAt":"2026-12-09T18:21:44Z","url":"https://github.com/matteoconcio/reservasalud/releases/download/v1.0.0/evidencias-lab2-E013.tar.gz"},{"apiUrl":"https://api.github.com/repos/matteoconcio/reservasalud/releases/assets/856649659","contentType":"application/octet-stream","createdAt":"2026-12-09T18:21:43Z","digest":"sha256:d95e398f466db6fd0249b104e87b69c61bdf5243c1bc4954bf8b5d56d7e6673c","downloadCount":0,"id":"RA_kwDOWCious4zD2-7","label":"","name":"evidencias-lab2-E013.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-09T18:21:44Z","url":"https://github.com/matteoconcio/reservasalud/releases/download/v1.0.0/evidencias-lab2-E013.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/matteoconcio/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0

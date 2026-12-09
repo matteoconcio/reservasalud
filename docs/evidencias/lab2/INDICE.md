@@ -28,3 +28,4 @@
 | E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261208T125703Z.txt](E14b_20261208T125703Z.txt) | `269e2a8` | https://github.com/matteoconcio/reservasalud/pull/23 |
 | E14c | G3: estado del PR sin aprobación | [E14c_20261208T125744Z.txt](E14c_20261208T125744Z.txt) | `269e2a8` | https://github.com/matteoconcio/reservasalud/pull/23 |
 | E14d | Validación final de CI tras la rotación de credenciales: G1 y G2 superados en el commit 5efe354 | [E14d_20261208T203729Z.txt](E14d_20261208T203729Z.txt) | `5efe354` | https://github.com/matteoconcio/reservasalud/actions/runs/48136171520 |
+| E15 | Release v1.0.0 con notas y paquete de evidencias | [E15_20261209T182212Z.txt](E15_20261209T182212Z.txt) | `61fe51d` | https://github.com/matteoconcio/reservasalud/releases/tag/v1.0.0 |
